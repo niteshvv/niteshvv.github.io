@@ -1,13 +1,24 @@
-<section class="hero">
-  <video class="hero-video" autoplay muted loop playsinline>
-    <source src="/videos/banner.mp4" type="video/mp4">
+<section className="hero">
+
+  {/* Background video */}
+  <video
+    className="hero-video"
+    autoPlay
+    muted
+    loop
+    playsInline
+  >
+    <source src="/videos/banner.mp4" type="video/mp4" />
   </video>
 
-  <div class="hero-overlay"></div>
+  {/* Tint overlay */}
+  <div className="hero-tint"></div>
 
-  <div class="hero-content">
-    <h1>Hi, I'm Nitesh V</h1>
-    <p>I make Games</p>
-    <a href="#projects">Explore My Work</a>
+  {/* Foreground text */}
+  <div className="hero-content">
+    <h1>Hi, I'm Your Name</h1>
+    <p>Game Developer & Designer</p>
+    <button>View My Projects</button>
   </div>
+
 </section>
