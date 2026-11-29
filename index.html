@@ -1,145 +1,1047 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="description" content="Nitesh — game developer portfolio" />
-        <title>Nitesh | Game Developer</title>
-        <link rel="stylesheet" href="index.css" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-            rel="stylesheet"
-        />
-    </head>
-    <body>
-        <header class="top">
-            <a class="logo" href="#top">Nitesh <span>↗</span></a>
-            <nav><a href="#games">Games & Projects</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-        </header>
-        <main id="top">
-            <section class="hero">
-                <div class="hero-media">
-                    <img src="assets/hero.jpg" alt="Game development collage" onerror="this.style.display='none'" />
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nitesh V - Game Developer Portfolio</title>
+  <meta name="description" content="I make games.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: #ffffff;
+      --surface: #f5f5f5;
+      --text: #363636;
+      --accent: #b91c1c;
+      --border: #0a0a0a;
+      --muted: #4a4a4a;
+      --footer: #363636;
+      --link-on-light: #595959;
+      --link-on-dark: #a3a3a3;
+      --measure: 1344px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+
+    img { max-width: 100%; }
+
+    a {
+      color: var(--link-on-light);
+      transition: color 0.15s;
+    }
+
+    a:hover { color: var(--accent); }
+
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      z-index: 80;
+      padding: 8px 12px;
+      background: #ffffff;
+      color: var(--border);
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: 600;
+      transform: translateY(-150%);
+    }
+
+    .skip:focus {
+      transform: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--measure);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 52px;
+      background: #0a0a0a;
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 2px 6px 0px;
+      text-align: start;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: stretch;
+      height: 52px;
+    }
+
+    .brand,
+    .nav-menu a,
+    .more > button {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      color: #ffffff;
+      background: transparent;
+      border: 0;
+      text-decoration: none;
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      cursor: pointer;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .brand { font-weight: 700; }
+
+    .nav-menu {
+      display: flex;
+      align-items: stretch;
+      margin-left: auto;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible,
+    .more > button:hover,
+    .more > button:focus-visible,
+    .nav-menu a[aria-current="page"] {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-menu a[aria-current="page"] { font-weight: 600; }
+
+    .navbar :focus-visible { outline-color: #ffffff; }
+
+    .burger {
+      display: none;
+      margin-left: auto;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .burger span[aria-hidden="true"] {
+      display: block;
+      width: 16px;
+      height: 1px;
+      margin: 3px 0;
+      background: #ffffff;
+    }
+
+    .burger span[aria-hidden="true"]:nth-child(3) { width: 8px; }
+
+    .more { position: relative; display: flex; align-items: stretch; }
+
+    .more > button::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-left: 8px;
+      border-right: 1px solid #b5b5b5;
+      border-bottom: 1px solid #b5b5b5;
+      transform: rotate(45deg) translateY(-2px);
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 220px;
+      padding: 8px 0;
+      background: #0a0a0a;
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 2px 6px 0px;
+      z-index: 50;
+    }
+
+    .dropdown a {
+      color: #b5b5b5;
+      white-space: nowrap;
+    }
+
+    .more:hover .dropdown,
+    .more:focus-within .dropdown,
+    .more.is-open .dropdown { display: block; }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      text-align: center;
+      padding: 0;
+    }
+
+    .hero-body {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      padding: 48px 24px;
+    }
+
+    .intro {
+      position: relative;
+      min-height: 100vh;
+      overflow: hidden;
+      background-color: #ffffff;
+      background-image: linear-gradient(0deg, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 100%);
+      color: #ffffff;
+    }
+
+    .hero-still {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.1;
+      filter: blur(0.1rem);
+    }
+
+    .intro .hero-body,
+    .intro .container { position: relative; z-index: 1; }
+
+    .intro h1 {
+      display: block;
+      margin: 0 0.6rem;
+      overflow-wrap: break-word;
+      color: #ffffff;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 54px;
+    }
+
+    .lede {
+      margin: 0;
+      color: #f5f5f5;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 30px;
+      letter-spacing: 0.25rem;
+    }
+
+    .rule {
+      border: 0;
+      height: 1px;
+      margin: 16px auto;
+      background: linear-gradient(to right, transparent, #cccccc, transparent);
+    }
+
+    .hero-actions,
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.2s;
+    }
+
+    .button-light {
+      background: transparent;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .button-light:hover {
+      background: #ffffff;
+      color: #0a0a0a;
+    }
+
+    .button-dark {
+      background: transparent;
+      border-color: #0a0a0a;
+      color: #0a0a0a;
+      font-weight: 600;
+    }
+
+    .button-dark:hover {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+
+    .button .icon { width: 15px; height: 15px; flex: 0 0 auto; }
+
+    .highlights {
+      min-height: 100vh;
+      background: #ffffff;
+    }
+
+    .card-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      margin: -8px;
+      text-align: start;
+    }
+
+    .card-col {
+      width: 25%;
+      padding: 8px;
+    }
+
+    .card {
+      position: relative;
+      height: 100%;
+      background: #f5f5f5;
+      box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px 0px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover,
+    .card:focus-within {
+      box-shadow: rgba(0, 0, 0, 0.15) 0px 8px 12px 0px;
+      transform: scale(1.05);
+      z-index: 1;
+    }
+
+    .card-content { padding: 24px 12px 8px; }
+
+    .title {
+      display: block;
+      margin: 0 0.6rem 8px;
+      overflow-wrap: break-word;
+      color: #363636;
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 36px;
+    }
+
+    .blurb {
+      margin: 8px 0.6rem;
+      min-height: 63px;
+      color: #4a4a4a;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .studio {
+      margin: 8px 0 4px;
+      color: #4a4a4a;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 21px;
+    }
+
+    .studio span {
+      color: #363636;
+      font-weight: 700;
+    }
+
+    .dates {
+      margin: 4px 0 12px;
+      color: #4a4a4a;
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 18px;
+    }
+
+    .card-image { position: relative; }
+
+    .card-image img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 424 / 361;
+      object-fit: cover;
+      filter: grayscale(100%);
+      opacity: 0.7;
+      transition: filter 0.3s, opacity 0.3s;
+    }
+
+    .card:hover .card-image img,
+    .card:focus-within .card-image img {
+      filter: none;
+      opacity: 1;
+    }
+
+    .read-more {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      padding: 8px 16px;
+      border-radius: 5px;
+      background: #0a0a0a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 21px;
+      text-decoration: none;
+      transition: background-color 0.15s, color 0.15s;
+    }
+
+    .read-more:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .read-more:focus-visible { outline-color: #ffffff; }
+
+    .more-builds { padding-top: 24px; }
+
+    .about {
+      min-height: 50vh;
+      background: #f5f5f5;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 20%) 1fr;
+      gap: 24px;
+      align-items: center;
+      text-align: left;
+    }
+
+    .portrait {
+      width: min(258px, 100%);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 9999px;
+      justify-self: center;
+      box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px 0px;
+    }
+
+    .about-copy p {
+      margin: 0;
+      color: #363636;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+
+    .awards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+      margin: 8px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .awards li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #363636;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 18px;
+    }
+
+    .awards li.quiet {
+      color: #4a4a4a;
+      font-weight: 400;
+    }
+
+    .awards svg { width: 15px; height: 15px; flex: 0 0 auto; }
+
+    .contact { background: #ffffff; }
+
+    .contact .hero-body { padding: 24px; }
+
+    .contact-actions .button {
+      flex: 1 1 240px;
+      max-width: 360px;
+    }
+
+    .contact h2 {
+      margin: 0;
+      color: #0a0a0a;
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 30px;
+      text-transform: uppercase;
+    }
+
+    .contact .rule { background: #0a0a0a; }
+
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: #0a0a0a;
+      text-decoration: none;
+      transition: transform 0.15s ease-in-out, color 0.15s;
+    }
+
+    .socials a:hover {
+      color: var(--accent);
+      transform: scale(1.1);
+    }
+
+    .socials svg { width: 24px; height: 24px; }
+
+    #footer {
+      background: #ffffff;
+      text-align: start;
+    }
+
+    .to-top {
+      display: flex;
+      justify-content: center;
+      width: 10rem;
+      margin: 0 auto 16px;
+      padding: 4px;
+      border: 0;
+      background: #363636;
+      color: #ffffff;
+      font-family: Poppins, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s, background-color 0.15s, color 0.15s;
+    }
+
+    .to-top:hover {
+      color: #ffffff;
+      background: #0a0a0a;
+      transform: scale(1.05);
+    }
+
+    .footer-main { background: #363636; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .footer-bio {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-bio img {
+      width: 64px;
+      height: 64px;
+      border: 1.5px solid #ffffff;
+      border-radius: 9999px;
+      object-fit: cover;
+      transition: transform 0.25s;
+    }
+
+    .footer-bio:hover img { transform: scale(1.15); }
+
+    #footer h2 {
+      margin: 0 0 8px;
+      color: #f5f5f5;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    #footer p {
+      margin: 0;
+      color: #d4d4d4;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    .footer-bio p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: var(--link-on-dark);
+      text-decoration: none;
+      transition: color 0.15s, transform 0.15s ease-in-out;
+    }
+
+    .footer-socials a:hover {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .footer-socials svg { width: 20px; height: 20px; }
+
+    .notes {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--link-on-dark);
+      list-style: circle;
+    }
+
+    .notes a {
+      color: var(--link-on-dark);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .notes a:hover { color: #ffffff; }
+
+    .notes li { margin: 4px 0; }
+
+    #footer :focus-visible,
+    .intro :focus-visible,
+    .read-more:focus-visible,
+    .to-top:focus-visible { outline-color: #ffffff; }
+
+    section,
+    #notes { scroll-margin-top: 60px; }
+
+    ::-webkit-scrollbar { width: 0.5vmax; }
+    ::-webkit-scrollbar-track { background: #ffffff; }
+    ::-webkit-scrollbar-thumb { background: #363636; }
+    ::-webkit-scrollbar-thumb:hover { background: #000000; }
+
+    @media (max-width: 1407px) {
+      .container { max-width: 1152px; }
+    }
+
+    @media (max-width: 1215px) {
+      .container { max-width: 960px; }
+    }
+
+    @media (max-width: 1024px) {
+      .container { max-width: none; padding-left: 24px; padding-right: 24px; }
+      .burger { display: flex; }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 52px;
+        left: 0;
+        right: 0;
+        margin-left: 0;
+        padding: 8px 0 12px;
+        flex-direction: column;
+        background: #0a0a0a;
+        box-shadow: rgba(0, 0, 0, 0.3) 0px 2px 6px 0px;
+      }
+      .nav-menu.is-open { display: flex; }
+      .dropdown {
+        position: static;
+        min-width: 0;
+        padding: 0 0 8px 12px;
+        background: transparent;
+        box-shadow: none;
+      }
+      .more { flex-direction: column; align-items: stretch; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-notes { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 900px) {
+      .card-row { justify-content: center; }
+      .card-col { width: 100%; max-width: 420px; }
+      .about-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .portrait { width: min(200px, 60vw); }
+      .awards { justify-content: center; }
+      .lede { letter-spacing: 0.12rem; }
+    }
+
+    @media (max-width: 768px) {
+      .intro h1 { font-size: 32px; line-height: 36px; }
+      .lede { font-size: 16px; line-height: 24px; letter-spacing: 0.08rem; }
+      .hero-body { padding: 72px 16px 32px; }
+    }
+
+    @media (max-width: 700px) {
+      .contact-actions { flex-direction: column; align-items: stretch; }
+      .contact-actions .button { max-width: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bio { align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .intro h1 { font-size: 28px; line-height: 34px; }
+      .title { font-size: 28px; line-height: 32px; }
+      .awards li { align-items: flex-start; }
+      .container { padding-left: 12px; padding-right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .card:hover,
+      .card:focus-within,
+      .to-top:hover,
+      .socials a:hover,
+      .footer-socials a:hover,
+      .footer-bio:hover img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">Nitesh V</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Menu</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a data-nav href="#top" aria-current="page">Home</a>
+        <a data-nav href="#highlights">Highlights</a>
+        <a data-nav href="#about">About</a>
+        <a data-nav href="#builds">Games & Projects</a>
+        <a data-nav href="#notes">Notes</a>
+        <div class="more">
+          <button type="button" aria-expanded="false" aria-controls="more-menu">More</button>
+          <div class="dropdown" id="more-menu">
+            <a href="#about">Practice log</a>
+            <a href="#notes">All notes</a>
+            <a href="#footer">Credits</a>
+            <a href="#about">Study shelf</a>
+            <a href="#contact">Community hours</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero intro" id="top" aria-labelledby="intro-title">
+      <img class="hero-still" src="assets/hero-still.jpg" alt="">
+      <div class="hero-body">
+        <div class="container">
+          <h1 id="intro-title">Hi, I am Nitesh V</h1>
+          <p class="lede">I make games!</p>
+          <hr class="rule">
+          <div class="hero-actions">
+            <a class="button button-light" href="#highlights">Games & Projects</a>
+            <a class="button button-light" href="#notes">Field notes</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero highlights" id="highlights" aria-labelledby="highlights-title">
+      <h2 id="highlights-title" class="sr-only">Games & Projects</h2>
+      <div class="hero-body">
+        <div class="container">
+          <div class="card-row" id="builds">
+            <div class="card-col">
+              <article class="card" id="lantern">
+                <div class="card-content">
+                  <h2 class="title">Lantern Courier</h2>
+                  <p class="blurb">Night routes through a canal city. I owned the traversal: mantle heights, lantern swing, and the quiet landing when a delivery actually arrives.</p>
+                  <hr class="rule">
+                  <p class="studio">Made with <span>Harbor &amp; Hex</span></p>
+                  <p class="dates">Apr 2025 – Present</p>
                 </div>
-                <div class="hero-text">
-                    <h1>Hi, I am Nitesh</h1>
-                    <h2>I'm a Game Developer!</h2>
-                    <p>I make games, experiment with ideas and learn something new along the way.</p>
-                    <div class="hero-links"><a href="#games">Games & Projects ↓</a><a href="#about">About me ↓</a></div>
+                <div class="card-image">
+                  <img src="assets/cover-lantern.jpg" alt="A paper lantern glowing over a dark canal and a low stone bridge">
                 </div>
-            </section>
-            <section id="games" class="section">
-                <h2>Featured Projects</h2>
-                <article class="feature">
-                    <div class="feature-image">
-                        <img
-                            src="assets/coastline-chaos.jpg"
-                            alt="Coastline Chaos screenshot"
-                            onerror="this.style.display='none'"
-                        />
-                    </div>
-                    <div class="feature-body">
-                        <h3>Coastline Chaos</h3>
-                        <p>
-                            An endless runner along a monster-infested coastline. Run, shoot, collect coins and turn
-                            around to fight the kraken chasing you.
-                        </p>
-                        <p class="meta">Unreal Engine · Action / Runner</p>
-                        <a class="read" href="https://niteshv.itch.io/coastline-chaos" target="_blank" rel="noopener"
-                            >Play / Read More ↗</a
-                        >
-                    </div>
-                </article>
-                <article class="feature">
-                    <div class="feature-image">
-                        <img
-                            src="assets/her-colors.jpg"
-                            alt="Her Colors screenshot"
-                            onerror="this.style.display='none'"
-                        />
-                    </div>
-                    <div class="feature-body">
-                        <h3>Her Colors</h3>
-                        <p>A short narrative game about two extremely different memories.</p>
-                        <p class="meta">Unity · Narrative · Game Jam</p>
-                        <a class="read" href="https://niteshv.itch.io/" target="_blank" rel="noopener"
-                            >Play / Read More ↗</a
-                        >
-                    </div>
-                </article>
-                <article class="feature">
-                    <div class="feature-image">
-                        <img
-                            src="assets/time-loop-builder.jpg"
-                            alt="Time Loop Builder screenshot"
-                            onerror="this.style.display='none'"
-                        />
-                    </div>
-                    <div class="feature-body">
-                        <h3>Time Loop Builder 2</h3>
-                        <p>
-                            Build within a time loop, working alongside the versions of yourself from previous shifts.
-                        </p>
-                        <p class="meta">Prototype · 2D · Time Loop</p>
-                        <a class="read" href="#contact">In Development ↗</a>
-                    </div>
-                </article>
-                <article class="feature">
-                    <div class="feature-image">
-                        <img
-                            src="assets/other-projects.jpg"
-                            alt="Other game projects"
-                            onerror="this.style.display='none'"
-                        />
-                    </div>
-                    <div class="feature-body">
-                        <h3>More Experiments</h3>
-                        <p>Game jam builds, prototypes, small experiments and other things I've made.</p>
-                        <p class="meta">Various engines · Experiments</p>
-                        <a class="read" href="https://niteshv.itch.io/" target="_blank" rel="noopener"
-                            >Explore on itch.io ↗</a
-                        >
-                    </div>
-                </article>
-            </section>
-            <section id="about" class="section about">
-                <h2>About Me</h2>
-                <div class="about-layout">
-                    <div class="portrait">
-                        <img src="assets/about.jpg" alt="About me image" onerror="this.style.display='none'" />
-                    </div>
-                    <div>
-                        <p>
-                            Hi! I'm Nitesh, an indie game developer who enjoys making games, exploring new tools and
-                            learning through hands-on projects.
-                        </p>
-                        <p>
-                            I have worked with different engines and genres, from narrative games to action prototypes.
-                            I enjoy game jams and the challenge of bringing an idea to a playable state.
-                        </p>
-                        <h3>Things I work with</h3>
-                        <ul class="skills">
-                            <li>Unity</li>
-                            <li>Unreal Engine</li>
-                            <li>Godot</li>
-                            <li>Game Design & Prototyping</li>
-                            <li>2D & 3D</li>
-                        </ul>
-                    </div>
+              </article>
+            </div>
+            <div class="card-col">
+              <article class="card" id="saltline">
+                <div class="card-content">
+                  <h2 class="title">Saltline Derby</h2>
+                  <p class="blurb">Handling for skiffs that skate a drying lake. Steering, spray, and the argument between grip and showing off in the last stretch.</p>
+                  <hr class="rule">
+                  <p class="studio">Made with <span>Lowwater Assembly</span></p>
+                  <p class="dates">Jan 2023 – Nov 2024</p>
                 </div>
-            </section>
-            <section class="section contact" id="contact">
-                <h2>Let's Connect</h2>
-                <p>Want to talk games, projects or collaborations?</p>
-                <p><a class="read" href="mailto:your-email@example.com">Send me an Email ↗</a></p>
-                <div class="social">
-                    <a href="https://niteshv.itch.io/" target="_blank" rel="noopener">itch.io ↗</a
-                    ><a href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a
-                    ><a href="https://www.linkedin.com/" target="_blank" rel="noopener">LinkedIn ↗</a>
+                <div class="card-image">
+                  <img src="assets/cover-saltline.jpg" alt="Three dark skiffs with red sails racing across a pale salt flat">
+                  <a class="read-more" href="#note-saltline">Read more<span class="sr-only"> about Saltline Derby</span></a>
                 </div>
-            </section>
-        </main>
-        <footer><a href="#top">Back to top ↑</a><span>Made with curiosity and too many game ideas.</span></footer>
-    </body>
+              </article>
+            </div>
+            <div class="card-col">
+              <article class="card" id="kiln">
+                <div class="card-content">
+                  <h2 class="title">Kiln &amp; Cinder</h2>
+                  <p class="blurb">Close combat in a working pottery. Hit reactions, a heat meter, and a block that feels like catching a plate before it breaks.</p>
+                  <hr class="rule">
+                  <p class="studio">Made with <span>Red Clay Works</span></p>
+                  <p class="dates">Jun 2022 – Dec 2022</p>
+                </div>
+                <div class="card-image">
+                  <img src="assets/cover-kiln.jpg" alt="An open stone kiln with coals glowing and a clay plate falling through the heat">
+                  <a class="read-more" href="#note-kiln">Read more<span class="sr-only"> about Kiln and Cinder</span></a>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="more-builds">
+            <a class="button button-dark" href="#notes">Every other build</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="sr-only">About</h2>
+      <div class="hero-body">
+        <div class="container">
+          <div class="about-grid">
+            <img class="portrait" src="assets/portrait.jpg" alt="Painted portrait of Sable Quinn, with a copper bob and a charcoal turtleneck">
+            <div class="about-copy">
+              <p>Hi, I'm Sable. I program the seconds a player actually feels: the takeoff, the slide, the moment a hit connects. Most of my weeks go into prototypes small enough to finish, then into the notes that explain why a number changed. I like odd controllers, short jams, and sitting with someone else's build until the friction has a name. Evenings, I host critiques for students who want to open the engine and change one thing themselves.</p>
+              <hr class="rule">
+              <ul class="awards">
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#7a4e00"><path d="M7 3h10v2a5 5 0 0 1-3.2 4.7A5 5 0 0 1 17 14.5V17H7v-2.5a5 5 0 0 1 3.2-4.8A5 5 0 0 1 7 5V3zm2 2v.2A3 3 0 0 0 12 8a3 3 0 0 0 3-2.8V5H9zm1.2 9.2A3 3 0 0 0 9 16.6V15h6v1.6a3 3 0 0 0-1.2-2.4 6.9 6.9 0 0 1-3.6 0zM8 19h8v2H8v-2z"/></svg>
+                  Handling study, Northline playtest 2025
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#7a4e00"><path d="M7 3h10v2a5 5 0 0 1-3.2 4.7A5 5 0 0 1 17 14.5V17H7v-2.5a5 5 0 0 1 3.2-4.8A5 5 0 0 1 7 5V3zm2 2v.2A3 3 0 0 0 12 8a3 3 0 0 0 3-2.8V5H9zm1.2 9.2A3 3 0 0 0 9 16.6V15h6v1.6a3 3 0 0 0-1.2-2.4 6.9 6.9 0 0 1-3.6 0zM8 19h8v2H8v-2z"/></svg>
+                  Night route, Canal Jam selection
+                </li>
+                <li>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#7a4e00"><path d="M7 3h10v2a5 5 0 0 1-3.2 4.7A5 5 0 0 1 17 14.5V17H7v-2.5a5 5 0 0 1 3.2-4.8A5 5 0 0 1 7 5V3zm2 2v.2A3 3 0 0 0 12 8a3 3 0 0 0 3-2.8V5H9zm1.2 9.2A3 3 0 0 0 9 16.6V15h6v1.6a3 3 0 0 0-1.2-2.4 6.9 6.9 0 0 1-3.6 0zM8 19h8v2H8v-2z"/></svg>
+                  Mentor hours, Red Clay student lab
+                </li>
+                <li class="quiet">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#4a4a4a"><circle cx="12" cy="9" r="5"/><path d="M12 14l2.2 6H9.8L12 14z"/></svg>
+                  Workshop lead, Kiln weekend
+                </li>
+                <li class="quiet">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#4a4a4a"><circle cx="12" cy="9" r="5"/><path d="M12 14l2.2 6H9.8L12 14z"/></svg>
+                  Prototype prize, Lowwater assembly
+                </li>
+                <li class="quiet">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#4a4a4a"><circle cx="12" cy="9" r="5"/><path d="M12 14l2.2 6H9.8L12 14z"/></svg>
+                  Guest critic, Harbor studio night
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hero contact" id="contact" aria-labelledby="contact-title">
+      <div class="hero-body">
+        <div class="container">
+          <div class="contact-actions">
+            <a class="button button-dark" href="mailto:studio@example.com">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11zm1.7.5 7.3 5.1L19.3 7H4.7zM19.5 8.4l-6.8 4.7a1 1 0 0 1-1.1 0L4.5 8.4V17.5h15V8.4z"/></svg>
+              Send a note
+            </a>
+            <a class="button button-dark" href="#about">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm8-1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM4 19v-1.2C4 15.1 6.2 13 9 13h0c2.8 0 5 2.1 5 4.8V19H4zm10 .1V19h6v-1c0-2.2-1.8-3.8-4.1-4-1.3 1.5-2 3.2-1.9 5.1z"/></svg>
+              Studio page
+            </a>
+            <a class="button button-dark" href="#highlights">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 7h8v2h3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9h3V7zm0 4H7v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-6h-1v2H8v-2zm2-2v2h4V9h-4z"/></svg>
+              Jam shelf
+            </a>
+          </div>
+          <hr class="rule">
+          <h2 id="contact-title">Other rooms I keep open</h2>
+          <ul class="socials">
+            <li>
+              <a href="#notes" aria-label="Notebook">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h9.5A2.5 2.5 0 0 1 18 5.5V21l-6-3-6 3V5.5A2.5 2.5 0 0 1 8.5 3H6zm2 2v12.2l4-2 4 2V5.5A.5.5 0 0 0 15.5 5H8z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#builds" aria-label="Builds">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4h8a2 2 0 0 1 2 2v2h2v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8h2V6a2 2 0 0 1 2-2zm0 2v2h8V6H8zm-2 4v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6H6zm3 2h2v2H9v-2zm4 0h2v2h-2v-2z"/></svg>
+              </a>
+            </li>
+            <li>
+              <a href="#top" aria-label="Home room">
+                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 4.2 3.5 11H6v8h4.5v-5h3v5H18v-8h2.5L12 4.2z"/></svg>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <button class="to-top" type="button">Back to top</button>
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <a class="footer-bio" href="#about">
+          <img src="assets/portrait.jpg" alt="">
+          <div>
+            <h2>Nitesh V</h2>
+            <p>Hi, I'm Sable. I program the seconds a player actually feels, then write down why the number changed.</p>
+          </div>
+        </a>
+        <div>
+          <h2>Keep in touch</h2>
+          <ul class="footer-socials">
+            <li><a href="#notes" aria-label="Notebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h9.5A2.5 2.5 0 0 1 18 5.5V21l-6-3-6 3V5.5A2.5 2.5 0 0 1 8.5 3H6zm2 2v12.2l4-2 4 2V5.5A.5.5 0 0 0 15.5 5H8z"/></svg></a></li>
+            <li><a href="#builds" aria-label="Builds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4h8a2 2 0 0 1 2 2v2h2v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8h2V6a2 2 0 0 1 2-2zm0 2v2h8V6H8zm-2 4v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6H6zm3 2h2v2H9v-2zm4 0h2v2h-2v-2z"/></svg></a></li>
+            <li><a href="#top" aria-label="Home room"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 4.2 3.5 11H6v8h4.5v-5h3v5H18v-8h2.5L12 4.2z"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="footer-notes" id="notes">
+          <h2>Latest notes</h2>
+          <ul class="notes">
+            <li id="note-lantern"><a href="#lantern">Where a lantern route actually starts</a></li>
+            <li id="note-saltline"><a href="#saltline">A week of steering that felt wrong</a></li>
+            <li id="note-kiln"><a href="#kiln">Heat, plates, and a block that reads</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var burger = document.querySelector(".burger");
+      var menu = document.getElementById("nav-menu");
+      var more = document.querySelector(".more");
+      var moreBtn = more.querySelector("button");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+      burger.addEventListener("click", function () {
+        var open = menu.classList.toggle("is-open");
+        burger.setAttribute("aria-expanded", String(open));
+      });
+
+      moreBtn.addEventListener("click", function () {
+        var open = more.classList.toggle("is-open");
+        moreBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      menu.addEventListener("click", function (event) {
+        if (!event.target.closest("a")) return;
+        menu.classList.remove("is-open");
+        burger.setAttribute("aria-expanded", "false");
+        more.classList.remove("is-open");
+        moreBtn.setAttribute("aria-expanded", "false");
+      });
+
+      document.querySelector(".to-top").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
+        document.getElementById("intro-title").setAttribute("tabindex", "-1");
+        document.getElementById("intro-title").focus();
+      });
+
+      var links = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
+      var sections = links.map(function (link) {
+        return document.querySelector(link.getAttribute("href"));
+      });
+
+      function spy() {
+        var mark = 0;
+        var y = window.scrollY + 80;
+        sections.forEach(function (section, index) {
+          if (section && section.offsetTop <= y) mark = index;
+        });
+        links.forEach(function (link) { link.removeAttribute("aria-current"); });
+        links[mark].setAttribute("aria-current", "page");
+      }
+
+      window.addEventListener("scroll", spy, { passive: true });
+      spy();
+    })();
+  </script>
+</body>
 </html>
