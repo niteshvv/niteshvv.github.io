@@ -340,6 +340,16 @@
       padding: 15px;
     }
 
+    .card-disabled {
+      position: relative;
+      height: 100%;
+      background: #f5f5f5;
+      box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px 0px;
+      text-align: center;
+      opacity: 0.7;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
     .card {
       position: relative;
       height: 100%;
@@ -350,7 +360,9 @@
     }
 
     .card:hover,
-    .card:focus-within {
+    .card:focus-within,
+    .card-disabled:hover,
+    .card-disabled:focus-within{
       box-shadow: rgba(0, 0, 0, 0.15) 0px 8px 12px 0px;
       transform: scale(1.05);
       z-index: 1;
@@ -407,13 +419,6 @@
       width: 100%;
       aspect-ratio: 424 / 361;
       object-fit: cover;
-      opacity: 0.85;
-      transition: opacity 0.3s;
-    }
-
-    .card:hover .card-image img,
-    .card:focus-within .card-image img {
-      filter: none;
       opacity: 1;
     }
 
@@ -827,9 +832,27 @@
         <div class="container">
           <div class="card-row" id="builds">
             <div class="card-col">
+              <article class="card-disabled" id="inprogress">
+                <div class="card-content">
+                  <h2 class="title">In-progress Unity Multiplayer Game</h2>
+                  <ul class="blurb">
+                    <li>Multiplayer
+                    <li>Netcode
+                    <li>C#
+                  </ul>
+                  <hr class="rule">
+                  <p class="studio">Made with <span>Unity 6</span></p>
+                  <p class="dates">Nov 2026 – Present</p>
+                </div>
+                <div class="card-image">
+                  <img src="assets/unity_netcode_red.jpg" alt="Unity - Netcode">
+                </div>
+              </article>
+            </div>
+            <div class="card-col">
               <article class="card" id="demon">
                 <div class="card-content">
-                  <h2 class="title">Demon Duel Online</h2>
+                  <h2 class="title">Demon Duel <br> Online</h2>
                   <ul class="blurb">
                     <li>Multiplayer
                     <li>Listen Server Model
@@ -841,22 +864,7 @@
                 </div>
                 <div class="card-image">
                   <img src="assets/demon.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-kiln">Read more<span class="sr-only"> about Demon Duel</span></a>
-                </div>
-              </article>
-            </div>
-            <div class="card-col">
-              <article class="card" id="saltline">
-                <div class="card-content">
-                  <h2 class="title">Saltline Derby</h2>
-                  <p class="blurb">Handling for skiffs that skate a drying lake. Steering, spray, and the argument between grip and showing off in the last stretch.</p>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Lowwater Assembly</span></p>
-                  <p class="dates">Jan 2023 – Nov 2024</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/cover-saltline.jpg" alt="Three dark skiffs with red sails racing across a pale salt flat">
-                  <a class="read-more" href="#note-saltline">Read more<span class="sr-only"> about Saltline Derby</span></a>
+                  <a class="read-more" href="#note-saltline">Read more<span class="sr-only"> about Demon Duel</span></a>
                 </div>
               </article>
             </div>
