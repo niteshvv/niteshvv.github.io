@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nitesh V | Resume</title>
+  <meta name="description" content="Resume of Nitesh V">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: #ffffff;
+      --surface: #cccccc;
+      --text: #363636;
+      --accent: #b91c1c;
+      --color-4: #0a0a0a;
+      --color-6: #3273dc;
+      --ink: #363636;
+      --link: #666666;
+      --measure: 1344px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    img, svg { display: block; }
+
+    a {
+      color: var(--link);
+      transition: color 0.15s;
+    }
+
+    a:hover { color: var(--color-4); }
+
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .navbar :focus-visible { outline-color: #ffffff; }
+
+    .skip {
+      position: absolute;
+      left: 12px;
+      top: 8px;
+      z-index: 40;
+      padding: 8px 12px;
+      background: #ffffff;
+      color: var(--color-4);
+      font-weight: 600;
+      text-decoration: none;
+      transform: translateY(-150%);
+    }
+
+    .skip:focus { transform: none; }
+
+    [id] { scroll-margin-top: 60px; }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 52px;
+      background: var(--color-4);
+    }
+
+    .navbar-inner {
+      max-width: var(--measure);
+      height: 52px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .brand {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 20px;
+      text-decoration: none;
+      padding: 8px 12px;
+      transition: 0.25s;
+    }
+
+    .brand:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .burger {
+      display: none;
+      width: 44px;
+      height: 44px;
+      margin-right: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      position: relative;
+      transition: border-color 0.15s, color 0.15s, background-color 0.15s;
+    }
+
+    .burger span {
+      position: absolute;
+      left: 14px;
+      width: 16px;
+      height: 1px;
+      background: #ffffff;
+      transition: transform 0.12s;
+    }
+
+    .burger span:nth-child(1) { top: 16px; }
+    .burger span:nth-child(2) { top: 21px; width: 8px; }
+    .burger span:nth-child(3) { top: 26px; }
+
+    .burger.is-active span:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+    .burger.is-active span:nth-child(2) { opacity: 0; }
+    .burger.is-active span:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+    .nav-menu {
+      display: flex;
+      align-items: stretch;
+      height: 52px;
+    }
+
+    a.navbar-item,
+    .more-button {
+      display: flex;
+      align-items: center;
+      height: 52px;
+      padding: 8px 12px;
+      color: #ffffff;
+      background: transparent;
+      border: 0;
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.25s;
+    }
+
+    a.navbar-item:hover,
+    .more-button:hover {
+      color: #ffffff !important;
+      background-color: rgba(255, 255, 255, 0.25) !important;
+    }
+
+    a.navbar-item[aria-current="page"] {
+      font-weight: 600;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .more { position: relative; height: 52px; }
+
+    .chevron {
+      margin-left: 8px;
+      transition: transform 0.12s;
+    }
+
+    .more-button[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+
+    .more-panel {
+      position: absolute;
+      top: 52px;
+      right: 0;
+      min-width: 220px;
+      margin: 0;
+      padding: 8px 0;
+      background: var(--color-4);
+      z-index: 30;
+      transition: 0.15s ease-in-out;
+    }
+
+    .more-panel a {
+      display: block;
+      padding: 9px 12px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      text-decoration: none;
+      transition: border-color 0.15s, color 0.15s;
+    }
+
+    .more-panel a:hover {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    main {
+      padding: 48px 0;
+      background: var(--page-bg);
+      text-align: center;
+    }
+
+    .measure {
+      width: 100%;
+      max-width: var(--measure);
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .title-block {
+      height: 48px;
+      margin: 48px 0 24px;
+      display: grid;
+      grid-template-rows: 1fr 1px;
+    }
+
+    .title.is-uppercase.has-text-weight-bold.responsive-title {
+      display: block;
+      margin: auto 9.5px !important;
+      overflow-wrap: break-word;
+      color: var(--text);
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 32px;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    hr {
+      width: 100%;
+      height: 1px;
+      margin: 0;
+      border: 0;
+      background: var(--color-4);
+    }
+
+    .action {
+      height: 102px;
+      margin: 0 0 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .button.is-link.is-medium.is-dark {
+      margin: 0.5rem !important;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6.5px;
+      height: 2.5em;
+      padding: calc(0.5em - 1px) 1em;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: Poppins, sans-serif;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 1.5;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.15s, color 0.15s, background-color 0.15s;
+    }
+
+    .button.is-link.is-medium.is-dark:hover {
+      color: #ffffff;
+      background: #9d1818;
+    }
+
+    .revised {
+      color: var(--color-6);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .revised:hover { color: var(--color-4); }
+
+    .record {
+      height: 829px;
+      margin: 0 0 24px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .sheet {
+      width: calc(100% * 10 / 12);
+      height: 100%;
+      padding: 48px 24px 24px;
+      background: var(--surface);
+      color: var(--text);
+      text-align: left;
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 2px 6px 0px;
+      overflow: auto;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .kicker {
+      margin: 0 0 8px;
+      color: var(--color-4);
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .sheet-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+
+    .role {
+      margin: 8px 0 12px;
+      font-size: 16px;
+      line-height: 20px;
+    }
+
+    .lede {
+      margin: 0 0 24px;
+      max-width: 62ch;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 48px;
+    }
+
+    .sheet h2 {
+      margin: 0 0 12px;
+      color: var(--color-4);
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 20px;
+    }
+
+    .sheet p { margin: 0 0 12px; }
+    .sheet p.sheet-name { margin: 0; }
+    .sheet p.role { margin: 8px 0 12px; }
+    .sheet p.lede { margin: 0 0 24px; }
+    .sheet p.meta { margin: 4px 0; }
+
+    .entry { margin: 0 0 20px; }
+
+    .entry h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .meta {
+      margin: 4px 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    .entry p:last-child,
+    .stack p:last-child { margin-bottom: 0; }
+
+    #footer {
+      height: 208px;
+      background: var(--page-bg);
+      text-align: start;
+    }
+
+    .footer-inner {
+      max-width: var(--measure);
+      height: 100%;
+      margin: 0 auto;
+      padding: 24px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .back {
+      width: 10rem;
+      margin: 0 auto 16px;
+      padding: 4px;
+      border: 0;
+      border-radius: 9999px;
+      background: var(--color-4);
+      color: #ffffff;
+      font-family: Poppins, sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 20px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .back:hover {
+      color: #ffffff;
+      transform: scale(1.05);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.7fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .who {
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 12px;
+      align-items: center;
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .who:hover { color: var(--color-4); }
+    .who:hover .who-name { text-decoration: underline; }
+
+    figure {
+      width: 64px;
+      height: 64px;
+      margin: 0;
+      border: 1.5px solid var(--color-4);
+      border-radius: 9999px;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    figure:hover { transform: scale(1.15); }
+
+    .who-name {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 20px;
+    }
+
+    .who-bio {
+      display: block;
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    .footer-grid h2 {
+      margin: 0 0 8px;
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    .social {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      margin-top: 20px;
+      gap: 6.5px;
+    }
+
+    .social a {
+      display: inline-flex;
+      padding: 8px;
+      color: var(--link);
+      text-decoration: none;
+      transition: 0.25s;
+    }
+
+    .social a:hover { color: var(--color-4); }
+
+    .notes ul {
+      margin: 0;
+      padding: 0 0 0 16px;
+      list-style: circle;
+      list-style-position: outside;
+    }
+
+    .notes li { margin-top: 9px; }
+
+    .notes a {
+      font-size: 16px;
+      line-height: 20px;
+      transition: 0.25s;
+    }
+
+    @media (max-width: 1024px) {
+      .burger { display: inline-flex; align-items: center; justify-content: center; }
+
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 52px;
+        left: 0;
+        right: 0;
+        height: auto;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 0 12px;
+        background: var(--color-4);
+      }
+
+      .nav-menu.is-open { display: flex; }
+
+      a.navbar-item,
+      .more-button,
+      .more { height: auto; }
+
+      .more-panel {
+        position: static;
+        min-width: 0;
+        padding: 0 0 8px 12px;
+      }
+
+      .record,
+      #footer { height: auto; }
+
+      .sheet { width: 100%; height: auto; overflow: visible; }
+    }
+
+    @media (max-width: 900px) {
+      .sheet-grid,
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-inner { height: auto; }
+      .social { justify-content: flex-start; }
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 24px 0; }
+      .title-block { margin-top: 24px; }
+      .sheet { padding: 24px; }
+    }
+
+    @media (max-width: 700px) {
+      .action { height: auto; padding: 12px 0; }
+      .button.is-link.is-medium.is-dark { width: calc(100% - 1rem); }
+    }
+
+    @media (max-width: 600px) {
+      .title.is-uppercase.has-text-weight-bold.responsive-title { font-size: 32px; }
+      .who { grid-template-columns: 64px 1fr; }
+      .record { margin-bottom: 16px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <nav class="navbar is-black" aria-label="Primary">
+    <div class="navbar-inner">
+      <a class="brand" href="#content">Nitesh V</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="sr-only" style="position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;">Menu</span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a class="navbar-item" href="#work" aria-current="page">Work</a>
+        <a class="navbar-item" href="#practice">Practice</a>
+        <a class="navbar-item" href="#notes">Notes</a>
+        <a class="navbar-item" href="#studio">Studio</a>
+        <a class="navbar-item" href="#journal">Journal</a>
+        <div class="more">
+          <button class="more-button" type="button" aria-expanded="false" aria-controls="more-menu">
+            More
+            <svg class="chevron" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true">
+              <path d="M2 3.5 L5 6.5 L8 3.5" fill="none" stroke="currentColor" stroke-width="1.25"/>
+            </svg>
+          </button>
+          <div class="more-panel" id="more-menu" hidden>
+            <a href="#field">Field notes</a>
+            <a href="#mentions">Mentions</a>
+            <a href="#workshops">Workshops</a>
+            <a href="#residencies">Residencies</a>
+            <a href="#contact">Contact</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="content">
+    <div class="measure">
+      <div class="title-block">
+        <h1 class="title is-uppercase has-text-weight-bold responsive-title">Resume</h1>
+        <hr>
+      </div>
+
+      <div class="action">
+        <a class="button is-link is-medium is-dark" download="idris-pell-record.txt" href="data:text/plain;charset=utf-8,Idris%20Pell%0AInteraction%20programmer%2C%20Lisbon%0ARevised%2018%20April%202026%0A%0ATiming%20systems%20for%20live%20rooms%3A%20cues%2C%20clocks%2C%20and%20booth%20tools.%0A%0ANorthline%20Drill%2C%202025.%20Salt%20Market%2C%202024.%20Lantern%20Index%2C%202023.%0ALisbon%20Polytechnic%2C%20BA%20Design%20for%20Performance%2C%202019.%0AHouse%20of%20Quiet%20Mechanics%2C%20Porto%2C%202024.">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 1.5v8M4.5 6.5 8 10l3.5-3.5M3 13.5h10" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          </svg>
+          <span>Download PDF</span>
+        </a>
+        <a class="revised" href="#notes">Revised 18 April 2026</a>
+      </div>
+
+      <div class="record">
+        <article class="sheet" id="record" aria-labelledby="record-name">
+          <p class="kicker">Open for autumn desks</p>
+          <p class="sheet-name" id="record-name">Idris Pell</p>
+          <p class="role">Interaction programmer, Lisbon</p>
+          <p class="lede">I design the timing layer of live work: how a cue fires, how a room recovers when it does not, and how the person at the desk stays ahead of the show.</p>
+
+          <div class="sheet-grid">
+            <div>
+              <section id="practice" class="stack">
+                <h2>Practice</h2>
+                <p>Cue systems for companies small enough to share a van.</p>
+                <p>Input maps that stay readable after midnight.</p>
+                <p>Booth tools the operator can change without a developer in the room.</p>
+              </section>
+
+              <section id="studio" class="stack">
+                <h2>Studio</h2>
+                <p>A one-person desk shared with a lighting operator on Tuesdays. The work leaves as a show file, a printed fallback, and a note the next person can follow.</p>
+              </section>
+
+              <section id="journal">
+                <h2>Journal</h2>
+                <p>Short writeups from the booth, usually after the second night, when the cue list has already been rewritten once.</p>
+              </section>
+            </div>
+
+            <div>
+              <section id="work">
+                <h2>Selected work</h2>
+                <article class="entry">
+                  <h3>Northline Drill</h3>
+                  <p class="meta">2025</p>
+                  <p>Rehearsal clock and cue stack for a four-person company. Twelve nights, and the paper backup stayed in the drawer.</p>
+                </article>
+                <article class="entry" id="field">
+                  <h3>Salt Market</h3>
+                  <p class="meta">2024</p>
+                  <p>Visitor timing for a civic installation. When the sensors came out in week two, the manual fallback was the part people kept.</p>
+                </article>
+                <article class="entry">
+                  <h3>Lantern Index</h3>
+                  <p class="meta">2023</p>
+                  <p>A lighting plot browser for a student venue. It is still in the booth because it prints.</p>
+                </article>
+              </section>
+
+              <section id="residencies">
+                <h2>Residencies</h2>
+                <article class="entry">
+                  <h3>House of Quiet Mechanics</h3>
+                  <p class="meta">Porto, 2024</p>
+                  <p>Three weeks at a winter desk. One show, packed into a transit van.</p>
+                </article>
+              </section>
+
+              <section id="workshops">
+                <h2>Workshops</h2>
+                <p>Saturday rooms for operators who inherited a show file and want to understand it before they trust it.</p>
+              </section>
+
+              <section id="mentions">
+                <h2>Mentions</h2>
+                <p>Noted in the House of Quiet Mechanics winter bulletin, and in a student-venue handover guide that still links the Lantern Index print view.</p>
+              </section>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer">
+    <div class="footer-inner">
+      <button class="back" type="button">Back to top</button>
+      <div class="footer-grid">
+        <a class="who" href="#practice">
+          <figure>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">
+              <rect width="64" height="64" fill="#cccccc"/>
+              <circle cx="32" cy="26" r="11" fill="#363636"/>
+              <path d="M14 56c2.2-13 9-19 18-19s15.8 6 18 19" fill="#0a0a0a"/>
+              <circle cx="28" cy="25" r="1.4" fill="#ffffff"/>
+              <circle cx="36" cy="25" r="1.4" fill="#ffffff"/>
+              <path d="M27 30.5h10" stroke="#b91c1c" stroke-width="1.5" fill="none"/>
+            </svg>
+          </figure>
+          <span>
+            <span class="who-name">Idris Pell</span>
+            <span class="who-bio">Timing systems for live rooms: cues, clocks, and booth tools.</span>
+          </span>
+        </a>
+
+        <div id="contact">
+          <h2>Find me</h2>
+          <div class="social">
+            <a href="#studio" aria-label="Studio">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M4 10.5 12 4l8 6.5V20H4Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M10 20v-6h4v6" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </a>
+            <a href="#journal" aria-label="Journal">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v12.5H8.5A2.5 2.5 0 0 0 6 22Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M6 4.5A2.5 2.5 0 0 0 8.5 7H18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </a>
+            <a href="#contact" aria-label="Contact">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3.5" y="5.5" width="17" height="13" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M4 6.5 12 13l8-6.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="notes">
+          <h2 id="notes">Latest notes</h2>
+          <ul>
+            <li><a href="#journal">Cue lists under pressure</a></li>
+            <li><a href="#field">What a booth clock is for</a></li>
+            <li><a href="#studio">Input maps, rewritten</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var burger = document.querySelector(".burger");
+      var menu = document.getElementById("nav-menu");
+      var more = document.querySelector(".more-button");
+      var panel = document.getElementById("more-menu");
+      var back = document.querySelector(".back");
+
+      burger.addEventListener("click", function () {
+        var open = burger.getAttribute("aria-expanded") === "true";
+        burger.setAttribute("aria-expanded", String(!open));
+        burger.classList.toggle("is-active", !open);
+        menu.classList.toggle("is-open", !open);
+      });
+
+      more.addEventListener("click", function () {
+        var open = more.getAttribute("aria-expanded") === "true";
+        more.setAttribute("aria-expanded", String(!open));
+        panel.hidden = open;
+      });
+
+      document.addEventListener("click", function (event) {
+        if (event.target.closest(".more")) return;
+        more.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+      });
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key !== "Escape") return;
+        more.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+        if (burger.getAttribute("aria-expanded") === "true") {
+          burger.setAttribute("aria-expanded", "false");
+          burger.classList.remove("is-active");
+          menu.classList.remove("is-open");
+          burger.focus();
+        }
+      });
+
+      back.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+    })();
+  </script>
+</body>
+</html>
