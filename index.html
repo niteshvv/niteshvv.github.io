@@ -798,8 +798,7 @@
         <a data-nav href="#highlights">Highlights</a>
         <a data-nav href="#others">Games</a>
         <a data-nav href="#about">About</a>
-        <a data-nav href="#notes">Contact</a>
-        <a data-nav href="#notes">Resume</a>
+        <a href="YOUR_RESUME_URL" target="_blank" rel="noopener">Resume</a>
       </div>
     </div>
   </nav>
@@ -1098,56 +1097,88 @@
     </div>
   </footer>
 
-  <script>
-    (function () {
-      var burger = document.querySelector(".burger");
-      var menu = document.getElementById("nav-menu");
-      var more = document.querySelector(".more");
-      var moreBtn = more.querySelector("button");
-      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  
+<script>
+(function () {
+  var burger = document.querySelector(".burger");
+  var menu = document.getElementById("nav-menu");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-      burger.addEventListener("click", function () {
-        var open = menu.classList.toggle("is-open");
-        burger.setAttribute("aria-expanded", String(open));
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+
+    menu.addEventListener("click", function (event) {
+      if (!event.target.closest("a")) return;
+
+      menu.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  var toTop = document.querySelector(".to-top");
+
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: reduce.matches ? "auto" : "smooth"
       });
 
-      moreBtn.addEventListener("click", function () {
-        var open = more.classList.toggle("is-open");
-        moreBtn.setAttribute("aria-expanded", String(open));
-      });
+      var title = document.getElementById("intro-title");
 
-      menu.addEventListener("click", function (event) {
-        if (!event.target.closest("a")) return;
-        menu.classList.remove("is-open");
-        burger.setAttribute("aria-expanded", "false");
-        more.classList.remove("is-open");
-        moreBtn.setAttribute("aria-expanded", "false");
-      });
-
-      document.querySelector(".to-top").addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: reduce.matches ? "auto" : "smooth" });
-        document.getElementById("intro-title").setAttribute("tabindex", "-1");
-        document.getElementById("intro-title").focus();
-      });
-
-      var links = Array.prototype.slice.call(document.querySelectorAll("[data-nav]"));
-      var sections = links.map(function (link) {
-        return document.querySelector(link.getAttribute("href"));
-      });
-
-      function spy() {
-        var mark = 0;
-        var y = window.scrollY + 80;
-        sections.forEach(function (section, index) {
-          if (section && section.offsetTop <= y) mark = index;
-        });
-        links.forEach(function (link) { link.removeAttribute("aria-current"); });
-        links[mark].setAttribute("aria-current", "page");
+      if (title) {
+        title.setAttribute("tabindex", "-1");
+        title.focus();
       }
+    });
+  }
 
-      window.addEventListener("scroll", spy, { passive: true });
-      spy();
-    })();
-  </script>
+  var links = Array.from(
+    document.querySelectorAll("#nav-menu a[data-nav]")
+  );
+
+  var sections = links.map(function (link) {
+    return document.querySelector(link.getAttribute("href"));
+  });
+
+  function updateActiveLink() {
+    var activeIndex = 0;
+    var offset = 120;
+
+    sections.forEach(function (section, index) {
+      if (!section) return;
+
+      var top = section.getBoundingClientRect().top;
+
+      if (top <= offset) {
+        activeIndex = index;
+      }
+    });
+
+    links.forEach(function (link, index) {
+      if (index === activeIndex) {
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveLink, {
+    passive: true
+  });
+
+  window.addEventListener("resize", updateActiveLink);
+
+  window.addEventListener("load", updateActiveLink);
+
+  updateActiveLink();
+
+})();
+</script>
+
 </body>
 </html>
