@@ -364,6 +364,13 @@
       transition: transform 0.3s, box-shadow 0.3s;
     }
 
+    .card .read-more::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    }
+
     .card:hover,
     .card:focus-within,
     .card-disabled:hover,
@@ -417,29 +424,33 @@
       line-height: 18px;
     }
 
-    .card-image { position: relative; }
+    .card-image {
+        display: grid;
+    }
 
     .card-image img {
-      display: block;
-      width: 100%;
-      aspect-ratio: 424 / 361;
-      object-fit: cover;
-      opacity: 1;
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        aspect-ratio: 424 / 361;
+        object-fit: cover;
+        opacity: 1;
     }
 
     .read-more {
-      position: absolute;
-      right: 8px;
-      bottom: 8px;
-      padding: 8px 16px;
-      border-radius: 5px;
-      background: #0a0a0a;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 700;
-      line-height: 21px;
-      text-decoration: none;
-      transition: background-color 0.15s, color 0.15s;
+        grid-area: 1 / 1;
+        align-self: end;
+        justify-self: end;
+        margin: 0 24px 24px 0;
+        padding: 8px 16px;
+        border-radius: 5px;
+        background: #0a0a0a;
+        color: #ffffff;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 21px;
+        text-decoration: none;
+        transition: background-color 0.15s, color 0.15s;
     }
 
     .read-more:hover {
