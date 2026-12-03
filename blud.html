@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nitesh V | Blud Forgot</title>
+  <meta name="description" content="Game page for blud forgot.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --page-bg: #ffffff;
+      --surface: #f5f5f5;
+      --text: #363636;
+      --accent: #b91c1c;
+      --border: #0a0a0a;
+      --muted: #4a4a4a;
+      --footer: #363636;
+      --link-on-light: #595959;
+      --link-on-dark: #a3a3a3;
+      --measure: 1344px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+    }
+
+    img { max-width: 100%; }
+
+    a {
+      color: var(--link-on-light);
+      transition: color 0.15s;
+    }
+
+    a:hover { color: var(--accent); }
+
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip {
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      z-index: 80;
+      padding: 8px 12px;
+      background: #ffffff;
+      color: var(--border);
+      border-radius: 9999px;
+      text-decoration: none;
+      font-weight: 600;
+      transform: translateY(-150%);
+    }
+
+    .skip:focus {
+      transform: none;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--measure);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 52px;
+      background: #0a0a0a;
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 2px 6px 0px;
+      text-align: start;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: stretch;
+      height: 52px;
+    }
+
+    .brand,
+    .nav-menu a,
+    .more > button {
+      display: flex;
+      align-items: center;
+      padding: 8px 12px;
+      color: #ffffff;
+      background: transparent;
+      border: 0;
+      text-decoration: none;
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      cursor: pointer;
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .brand { font-weight: 700; }
+
+    .nav-menu {
+      display: flex;
+      align-items: stretch;
+      margin-left: auto;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a:focus-visible,
+    .more > button:hover,
+    .more > button:focus-visible,
+    .nav-menu a[aria-current="page"] {
+      color: #ffffff;
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .nav-menu a[aria-current="page"] { font-weight: 600; }
+
+    .navbar :focus-visible { outline-color: #ffffff; }
+
+    .burger {
+      display: none;
+      margin-left: auto;
+      width: 52px;
+      height: 52px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #ffffff;
+      cursor: pointer;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .burger span[aria-hidden="true"] {
+      display: block;
+      width: 16px;
+      height: 1px;
+      margin: 3px 0;
+      background: #ffffff;
+    }
+
+    .burger span[aria-hidden="true"]:nth-child(3) { width: 8px; }
+
+    .more { position: relative; display: flex; align-items: stretch; }
+
+    .more > button::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      margin-left: 8px;
+      border-right: 1px solid #b5b5b5;
+      border-bottom: 1px solid #b5b5b5;
+      transform: rotate(45deg) translateY(-2px);
+    }
+
+    .dropdown {
+      display: none;
+      position: absolute;
+      top: 100%;
+      right: 0;
+      min-width: 220px;
+      padding: 8px 0;
+      background: #0a0a0a;
+      box-shadow: rgba(0, 0, 0, 0.3) 0px 2px 6px 0px;
+      z-index: 50;
+    }
+
+    .dropdown a {
+      color: #b5b5b5;
+      white-space: nowrap;
+    }
+
+    .more:hover .dropdown,
+    .more:focus-within .dropdown,
+    .more.is-open .dropdown { display: block; }
+
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      text-align: center;
+      padding: 0;
+    }
+
+    .hero-body {
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      padding: 48px 24px;
+    }
+
+    .intro {
+      position: relative;
+      height: 60vh;
+      min-height: 400px;
+      margin-top: 52px;
+      overflow: hidden;
+      background-color: #ffffff;
+      background-image: linear-gradient(0deg, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0.75) 100%);
+      color: #ffffff;
+    }
+
+    .hero-still {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.1;
+      filter: blur(0.1rem);
+    }
+
+    .intro .hero-body,
+    .intro .container { position: relative; z-index: 1; }
+
+    .intro h1 {
+      display: block;
+      margin: 0 0.6rem;
+      overflow-wrap: break-word;
+      color: #ffffff;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 54px;
+    }
+
+    .lede {
+      margin: 0;
+      color: #f5f5f5;
+      font-size: 20px;
+      font-weight: 500;
+      line-height: 30px;
+      letter-spacing: 0.25rem;
+    }
+
+    .rule {
+      border: 0;
+      height: 1px;
+      margin: 16px auto;
+      background: linear-gradient(to right, transparent, #cccccc, transparent);
+    }
+
+    .hero-actions,
+    .contact-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .button {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin: 8px;
+      min-height: 40px;
+      padding: 8px 16px;
+      border: 1px solid transparent;
+      border-radius: 9999px;
+      font-family: Poppins, sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 24px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: border-color 0.15s, color 0.15s, background-color 0.15s, box-shadow 0.15s, transform 0.2s;
+    }
+
+    .button-light {
+      background: transparent;
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    .button-light:hover {
+      background: #ffffff;
+      color: #0a0a0a;
+    }
+
+    .button-dark {
+      background: transparent;
+      border-color: #0a0a0a;
+      color: #0a0a0a;
+      font-weight: 600;
+    }
+
+    .button-dark:hover {
+      background: #0a0a0a;
+      color: #ffffff;
+    }
+
+    .button .icon { width: 15px; height: 15px; flex: 0 0 auto; }
+
+    .highlights {
+      min-height: 100vh;
+      background: #ffffff;
+    }
+
+    .game-page-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: var(--page-bg);
+      text-align: start;
+    }
+
+    .game-about-card {
+      padding: 1.75rem 2rem;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .game-about-title {
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+      font-size: 22.4px;
+      font-weight: 700;
+      line-height: 33.6px;
+    }
+
+    .game-about-description {
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .game-about-description strong { font-weight: 700; }
+
+    .game-about-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .game-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #4a4a4a;
+      background: #f2f2f2;
+      border-radius: 999px;
+    }
+
+    .game-tag svg { height: 0.9em; width: auto; }
+
+    .game-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--color-5);
+      border-left: 4px solid var(--callout-edge);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+      color: var(--callout-text);
+      font-size: 16px;
+      line-height: 24px;
+    }
+
+    .game-callout svg {
+      flex: 0 0 auto;
+      margin-top: 3px;
+      color: var(--callout-edge);
+    }
+
+    .game-media {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .video-gallery { width: 100%; }
+
+    .videos-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--color-4);
+    }
+
+    .video-wrapper svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .post-content {
+      margin-top: 40px;
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.75;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .post-content h2,
+    .post-content h3 {
+      color: #363636;
+      line-height: 1.3;
+      margin-top: 2.25em;
+      margin-bottom: 0.75em;
+    }
+
+    .post-content > h2:first-child { margin-top: 0; }
+
+    .work-title {
+      font-size: 33.5px;
+      font-weight: 600;
+      scroll-margin-top: 4.25rem;
+    }
+
+    .post-content h3 {
+      font-size: 21px;
+      font-weight: 600;
+      scroll-margin-top: 4.25rem;
+    }
+
+    .post-content p,
+    .post-content ul {
+      margin-bottom: 1.4em;
+    }
+
+    .post-content ul {
+      padding-left: 1.25rem;
+    }
+
+    .post-content li { margin-top: 8px; }
+
+    .post-content li:first-child { margin-top: 0; }
+
+    .post-content strong { font-weight: 700; color: var(--ink); }
+
+    .post-content a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: rgba(50, 115, 220, 0.4);
+      transition: color 0.15s;
+    }
+
+    .post-content a:hover { text-decoration-color: var(--link); }
+
+    #footer {
+      background: #ffffff;
+      text-align: start;
+    }
+
+    .to-top {
+      display: flex;
+      justify-content: center;
+      width: 10rem;
+      margin: 0 auto 16px;
+      padding: 4px;
+      border: 0;
+      background: #363636;
+      color: #ffffff;
+      font-family: Poppins, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 20px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.25s, background-color 0.15s, color 0.15s;
+    }
+
+    .to-top:hover {
+      color: #ffffff;
+      background: #0a0a0a;
+      transform: scale(1.05);
+    }
+
+    .footer-main { background: #363636; }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.7fr 1fr;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 0;
+    }
+
+    .footer-bio {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-bio img {
+      width: 64px;
+      height: 64px;
+      border: 1.5px solid #ffffff;
+      border-radius: 9999px;
+      object-fit: cover;
+      transition: transform 0.25s;
+    }
+
+    .footer-bio:hover img { transform: scale(1.15); }
+
+    #footer h2 {
+      margin: 0 0 8px;
+      color: #f5f5f5;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    #footer p {
+      margin: 0;
+      color: #d4d4d4;
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+    }
+
+    .footer-bio p {
+      display: -webkit-box;
+      overflow: hidden;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+    }
+
+    .footer-socials {
+      display: flex;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .footer-socials a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      color: var(--link-on-dark);
+      text-decoration: none;
+      transition: color 0.15s, transform 0.15s ease-in-out;
+    }
+
+    .footer-socials a:hover {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .footer-socials svg { width: 20px; height: 20px; }
+
+    .notes {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--link-on-dark);
+      list-style: circle;
+    }
+
+    .notes a {
+      color: var(--link-on-dark);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 20px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .notes a:hover { color: #ffffff; }
+
+    .notes li { margin: 4px 0; }
+
+    #footer :focus-visible,
+    .intro :focus-visible,
+    .read-more:focus-visible,
+    .to-top:focus-visible { outline-color: #ffffff; }
+
+    section,
+    #notes { scroll-margin-top: 60px; }
+
+    ::-webkit-scrollbar { width: 0.5vmax; }
+    ::-webkit-scrollbar-track { background: #ffffff; }
+    ::-webkit-scrollbar-thumb { background: #363636; }
+    ::-webkit-scrollbar-thumb:hover { background: #000000; }
+
+    @media (max-width: 1407px) {
+      .container { max-width: 1152px; }
+    }
+
+    @media (max-width: 1215px) {
+      .container { max-width: 960px; }
+    }
+
+    @media (max-width: 1024px) {
+      .container { max-width: none; padding-left: 24px; padding-right: 24px; }
+      .burger { display: flex; }
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 52px;
+        left: 0;
+        right: 0;
+        margin-left: 0;
+        padding: 8px 0 12px;
+        flex-direction: column;
+        background: #0a0a0a;
+        box-shadow: rgba(0, 0, 0, 0.3) 0px 2px 6px 0px;
+      }
+      .nav-menu.is-open { display: flex; }
+      .dropdown {
+        position: static;
+        min-width: 0;
+        padding: 0 0 8px 12px;
+        background: transparent;
+        box-shadow: none;
+      }
+      .more { flex-direction: column; align-items: stretch; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .footer-notes { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 900px) {
+      .card-row { justify-content: center; }
+      .card-col { width: 100%; max-width: 420px; }
+      .about-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+      .portrait { width: min(200px, 60vw); }
+      .awards { justify-content: center; }
+      .lede { letter-spacing: 0.12rem; }
+    }
+
+    @media (max-width: 768px) {
+      .intro h1 { font-size: 32px; line-height: 36px; }
+      .lede { font-size: 16px; line-height: 24px; letter-spacing: 0.08rem; }
+      .hero-body { padding: 72px 16px 32px; }
+    }
+
+    @media (max-width: 700px) {
+      .contact-actions { flex-direction: column; align-items: stretch; }
+      .contact-actions .button { max-width: none; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-bio { align-items: flex-start; }
+    }
+
+    @media (max-width: 600px) {
+      .intro h1 { font-size: 28px; line-height: 34px; }
+      .title { font-size: 28px; line-height: 32px; }
+      .awards li { align-items: flex-start; }
+      .container { padding-left: 12px; padding-right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .card:hover,
+      .card:focus-within,
+      .to-top:hover,
+      .socials a:hover,
+      .footer-socials a:hover,
+      .footer-bio:hover img { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="navbar" aria-label="Main">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html#top">Nitesh V</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="sr-only">Menu</span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="index.html#top">Home</a>
+        <a href="index.html#highlights">Highlights</a>
+        <a href="index.html#others">Games</a>
+        <a href="index.html#about">About</a>
+        <a href="YOUR_RESUME_URL">Resume</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <section class="hero intro" id="top-game" aria-labelledby="intro-title">
+      <video autoplay loop muted plays-inline class="hero-still">
+        <source src="assets/blud_video.mp4" type="video/mp4">
+      </video>
+      <div class="hero-body">
+        <div class="container">
+          <h1 id="intro-title">Blud Forgot</h1>
+          <br>
+          <p class="lede">One liner placeholder</p>
+          <br>
+          <br>
+          <div class="hero-actions">
+            <a class="button button-light" href="#highlights">Play</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="game-page-container">
+      <section class="game-about-card" id="about-game" aria-labelledby="about-title">
+        <h2 class="game-about-title" id="about-title">About Blud Forgot</h2>
+        <p class="game-about-description">Four crews share one lantern tram and a timetable that does not wait. The cliff line runs above a <strong>black harbour</strong>, and any car that loses the light is pulled from the board. Hold the relay, spend your <strong>ballast</strong>, and reach the outer pier before the tide <strong>snuffs the lamps</strong>.</p>
+        <div class="game-about-tags">
+          <span class="game-tag">
+            <svg viewBox="0 0 11 10" aria-hidden="true">
+              <rect x="0.5" y="4" width="10" height="2" fill="#4a4a4a"/>
+              <rect x="4.5" y="0.5" width="2" height="9" fill="#4a4a4a"/>
+            </svg>
+            Unity Engine
+          </span>
+        </div>
+      </section>
+
+      <aside class="game-callout">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M5 9.2 L7.6 11.6 L13 6.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <p>I joined while the railway was still a greybox and stayed through the first public season. The notes below are the part I can talk about: the timetable brain, the lantern relay between cars, and the tools the art team used to lay rail without breaking the schedule.</p>
+      </aside>
+
+      <div class="game-media" id="highlights-game">
+        <div class="video-gallery">
+          <div class="videos-container">
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">First car crossing the glass viaduct at dusk.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#10202b"/>
+                <path d="M0 230 H640 V360 H0 Z" fill="#0c2a33"/>
+                <path d="M40 210 H600" stroke="#d7d2c8" stroke-width="6"/>
+                <rect x="250" y="168" width="120" height="42" rx="4" fill="#e8e0d4"/>
+                <circle cx="188" cy="150" r="8" fill="#e8a23a"/>
+                <path d="M0 250 C160 220 300 280 640 240 V360 H0 Z" fill="#163843"/>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">Lanterns passed between the second and third cars.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#14110e"/>
+                <rect x="70" y="150" width="150" height="70" fill="#2a241e"/>
+                <rect x="250" y="140" width="160" height="80" fill="#3a3128"/>
+                <rect x="440" y="156" width="140" height="64" fill="#2a241e"/>
+                <circle cx="230" cy="176" r="10" fill="#e8a23a"/>
+                <circle cx="420" cy="176" r="10" fill="#f4e2b0"/>
+                <path d="M240 176 H410" stroke="#e8a23a" stroke-width="2" stroke-dasharray="6 6"/>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">Harbour signals dimming under a low tide.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#0d1c24"/>
+                <path d="M0 200 H640 V360 H0 Z" fill="#12343a"/>
+                <g stroke="#9fd6c8" stroke-width="3" fill="none">
+                  <path d="M80 250 V120"/>
+                  <path d="M200 270 V90"/>
+                  <path d="M360 260 V110"/>
+                  <path d="M520 255 V130"/>
+                </g>
+                <g fill="#b91c1c">
+                  <circle cx="80" cy="120" r="6"/>
+                  <circle cx="360" cy="110" r="6"/>
+                </g>
+                <g fill="#e8a23a">
+                  <circle cx="200" cy="90" r="6"/>
+                  <circle cx="520" cy="130" r="6"/>
+                </g>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">A siding cut into the chalk cliff.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#1c2430"/>
+                <path d="M0 80 L220 40 L360 160 L640 60 V360 H0 Z" fill="#d7d2c8"/>
+                <path d="M40 230 C180 200 300 250 460 210 H620" fill="none" stroke="#363636" stroke-width="8"/>
+                <rect x="300" y="188" width="70" height="28" fill="#10202b"/>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">Night yard where crews swap ballast.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#10161c"/>
+                <g fill="#2c3540">
+                  <rect x="40" y="80" width="160" height="200"/>
+                  <rect x="240" y="120" width="140" height="160"/>
+                  <rect x="420" y="60" width="180" height="220"/>
+                </g>
+                <g fill="#e8a23a">
+                  <rect x="70" y="200" width="36" height="18"/>
+                  <rect x="280" y="210" width="36" height="18"/>
+                  <rect x="470" y="190" width="36" height="18"/>
+                </g>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">The outer pier at the last lamp.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#0b1218"/>
+                <path d="M0 210 H640 V360 H0 Z" fill="#102830"/>
+                <path d="M300 210 V70" stroke="#d7d2c8" stroke-width="6"/>
+                <circle cx="300" cy="64" r="14" fill="#f4e2b0"/>
+                <path d="M80 230 H560" stroke="#8d887e" stroke-width="10"/>
+                <circle cx="520" cy="200" r="5" fill="#b91c1c"/>
+              </svg>
+            </figure>
+          </div>
+        </div>
+      </div>
+
+      <article class="post-content" id="work">
+        <h2 class="work-title" id="my-work">The work I owned</h2>
+        <p>These are the pieces I carried on Vesper Line, from the first greybox season through the public build. The railway is short. The timetable is not.</p>
+
+        <h3 id="route">Route logic and rival crews</h3>
+        <ul>
+          <li>Led the <strong>timetable solver</strong> that keeps four cars on one track without a silent stall.</li>
+          <li>Fixed a class of <strong>phantom blocks</strong> where a car still occupied a span it had already left.</li>
+          <li>Moved three cliff spans onto the new rail format and ran night playtests on each.</li>
+          <li>Wrote the first <strong>rival crew</strong> brain: it watches lamps, not the player camera.</li>
+          <li>Added a rule for taking the chalk siding only when the car ahead is already committed.</li>
+          <li>Tightened the path mesh so crews stop clipping the sea wall.</li>
+          <li>Wrote the bar we used for a <strong>fair rival</strong>: it may contest a lamp, and it may not camp a dead signal.</li>
+          <li>Taught crews to avoid slow chalk and to prefer the drier racing line after rain.</li>
+        </ul>
+
+        <h3 id="measures">Measures and spend</h3>
+        <ul>
+          <li>Batched timetable heartbeats so the night server stopped paying for one request per lamp.</li>
+          <li>Defined the race events we actually read: depart, span cleared, lamp lost, finish, ballast spent.</li>
+          <li>Split storage into <strong>ledger</strong> and <strong>pulse</strong> so a designer can query one without waking the other.</li>
+          <li>Cut a redundant tide sample that had been shipped on every car, every second.</li>
+        </ul>
+
+        <h3 id="relay">Player-facing tools</h3>
+        <ul>
+          <li>Shipped the <strong>lantern relay</strong>, a small exchange between two cars with its own input buffer and a late-join catch-up.</li>
+          <li>Added three driver presets and threaded them through the yard UI.</li>
+          <li>Rebuilt the boot card so the pier clock is visible before the first lamp.</li>
+          <li>Put a readable countdown on the end-of-night board.</li>
+        </ul>
+
+        <h3>Build lane</h3>
+        <ul>
+          <li>Cleared <strong>false green</strong> builds in Keel.
+            <ul>
+              <li>A package could report success after a lamp bank failed to cook.</li>
+              <li>The lane now empties the cook folder before a server build starts.</li>
+            </ul>
+          </li>
+          <li>Brought client and server warnings to <strong>none</strong> and moved the studio onto a current Lumen drop.</li>
+          <li>Kept that zero through the public season, including the chalk DLC span.</li>
+        </ul>
+
+        <h3>Source hygiene</h3>
+        <ul>
+          <li>Added a hook that refuses <strong>cooked lamp banks</strong> and local camera dumps in commits.</li>
+        </ul>
+
+        <h3>Probe tools</h3>
+        <ul>
+          <li>Reworked the debug overlay so span ids, lamp owners, and the tide clock sit on one card.</li>
+          <li>Added switches to skip the yard briefing and to <strong>freeze the tide</strong> for a test.</li>
+        </ul>
+
+        <h3>Environment aids</h3>
+        <ul>
+          <li>Gave the rail camera a single handle so an artist can ride a span without learning the debug camera.</li>
+          <li>Sat with the spline tool while the cliff was authored, and wrote the short note that tool now opens with.</li>
+        </ul>
+
+        <h3>Shared support</h3>
+        <ul>
+          <li>Spent a long week with animation on the coupler between cars two and three.</li>
+          <li>Read every plugin on the project, flagged two that had to go, and wrote the reason for each.</li>
+        </ul>
+
+        <h3>Reviews and write-ups</h3>
+        <ul>
+          <li>Presented the timetable twice: once to the leads, once to the whole pier.</li>
+          <li>Sent the span-migration note that producers started forwarding on their own.</li>
+          <li>Documented car mass, the debug switches, rival rules, the ledger, night flow, and the rail tool.</li>
+          <li>Reviewed a retired scatter tool and showed why the cliff should not go back to it.</li>
+        </ul>
+
+        <h3 id="floor-days">Floor days</h3>
+        <ul>
+          <li>I staffed three open evenings for North Pier Works, mostly with students who had never seen a cooked build.</li>
+          <li>Three of those nights became studio notes. The ones I still send people are below.
+            <ul>
+              <li><a href="#notes">What the yard clock is for</a></li>
+              <li><a href="#route">A rival that contests lamps, not cameras</a></li>
+              <li><a href="#measures">The ledger we stopped fearing</a></li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+    </div>
+
+    <section class="hero contact" id="contact" aria-labelledby="contact-title">
+      <div class="hero-body">
+        <div class="container">
+           <div class="hero-actions">
+            <a class="button button-dark" href="#highlights">Play Game</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <button class="to-top" type="button">Back to top</button>
+    <div class="footer-main">
+      <div class="container footer-grid">
+        <a class="footer-bio" href="#about">
+          <img src="assets/portrait.jpg" alt="">
+          <div>
+            <h2>Nitesh V</h2>
+            <p>Hi, I'm Sable. I program the seconds a player actually feels, then write down why the number changed.</p>
+          </div>
+        </a>
+        <div>
+          <h2>Keep in touch</h2>
+          <ul class="footer-socials">
+            <li><a href="#notes" aria-label="Notebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h9.5A2.5 2.5 0 0 1 18 5.5V21l-6-3-6 3V5.5A2.5 2.5 0 0 1 8.5 3H6zm2 2v12.2l4-2 4 2V5.5A.5.5 0 0 0 15.5 5H8z"/></svg></a></li>
+            <li><a href="#builds" aria-label="Builds"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4h8a2 2 0 0 1 2 2v2h2v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8h2V6a2 2 0 0 1 2-2zm0 2v2h8V6H8zm-2 4v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6H6zm3 2h2v2H9v-2zm4 0h2v2h-2v-2z"/></svg></a></li>
+            <li><a href="#top" aria-label="Home room"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 4.2 3.5 11H6v8h4.5v-5h3v5H18v-8h2.5L12 4.2z"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="footer-notes" id="notes">
+          <h2>Latest notes</h2>
+          <ul class="notes">
+            <li id="note-lantern"><a href="#lantern">Where a lantern route actually starts</a></li>
+            <li id="note-saltline"><a href="#saltline">A week of steering that felt wrong</a></li>
+            <li id="note-kiln"><a href="#kiln">Heat, plates, and a block that reads</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  
+<script>
+(function () {
+  var burger = document.querySelector(".burger");
+  var menu = document.getElementById("nav-menu");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      var open = menu.classList.toggle("is-open");
+      burger.setAttribute("aria-expanded", String(open));
+    });
+
+    menu.addEventListener("click", function (event) {
+      if (!event.target.closest("a")) return;
+
+      menu.classList.remove("is-open");
+      burger.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  var toTop = document.querySelector(".to-top");
+
+  if (toTop) {
+    toTop.addEventListener("click", function () {
+      window.scrollTo({
+        top: 0,
+        behavior: reduce.matches ? "auto" : "smooth"
+      });
+
+      var title = document.getElementById("intro-title");
+
+      if (title) {
+        title.setAttribute("tabindex", "-1");
+        title.focus();
+      }
+    });
+  }
+
+})();
+</script>
+
+</body>
+</html>
