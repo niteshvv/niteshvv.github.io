@@ -329,244 +329,169 @@
       background: #ffffff;
     }
 
-    .card-row {
+    .game-page-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 40px 20px;
+      background: var(--page-bg);
+      text-align: start;
+    }
+
+    .game-about-card {
+      padding: 1.75rem 2rem;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .game-about-title {
+      margin: 0 0 0.75rem;
+      color: var(--ink);
+      font-size: 22.4px;
+      font-weight: 700;
+      line-height: 33.6px;
+    }
+
+    .game-about-description {
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.6;
+      margin-bottom: 1rem;
+    }
+
+    .game-about-description strong { font-weight: 700; }
+
+    .game-about-tags {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: stretch;
-      text-align: center;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
     }
 
-    .card-col {
-      width: 32%;
-      padding: 15px;
-    }
-
-    .card-col-other {
-      width: 28%;
-      padding: 30px;
-    }
-
-    .card-disabled {
-      position: relative;
-      height: 100%;
-      background: #f5f5f5;
-      box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px 0px;
-      text-align: center;
-      opacity: 0.7;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .card {
-      position: relative;
-      height: 100%;
-      background: #f5f5f5;
-      box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px 0px;
-      text-align: center;
-      transition: transform 0.3s, box-shadow 0.3s;
-    }
-
-    .card .read-more::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    }
-
-    .card:hover,
-    .card:focus-within,
-    .card-disabled:hover,
-    .card-disabled:focus-within{
-      box-shadow: rgba(0, 0, 0, 0.15) 0px 8px 12px 0px;
-      transform: scale(1.05);
-      z-index: 1;
-    }
-
-    .card-content { padding: 24px 12px 8px; }
-
-    .title {
-      display: block;
-      margin: 0 0.6rem 8px;
-      overflow-wrap: break-word;
-      color: #363636;
-      font-size: 32px;
-      font-weight: 600;
-      line-height: 36px;
-    }
-
-    .blurb {
-      margin: 8px 0.6rem;
-      min-height: 63px;
-      color: #4a4a4a;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 21px;
-      padding-left: 20px;
-      text-align: left;
-    }
-
-    .studio {
-      margin: 8px 0 4px;
-      color: #4a4a4a;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 21px;
-    }
-
-    .studio span {
-      color: #363636;
-      font-weight: 700;
-    }
-
-    .dates {
-      margin: 4px 0 12px;
-      color: #4a4a4a;
-      font-size: 12px;
-      font-weight: 400;
-      line-height: 18px;
-    }
-
-    .card-image {
-        display: grid;
-    }
-
-    .card-image img {
-        grid-area: 1 / 1;
-        display: block;
-        width: 100%;
-        aspect-ratio: 424 / 361;
-        object-fit: cover;
-        opacity: 1;
-    }
-
-    .read-more {
-        grid-area: 1 / 1;
-        align-self: end;
-        justify-self: end;
-        margin: 0 24px 24px 0;
-        padding: 8px 16px;
-        border-radius: 5px;
-        background: #0a0a0a;
-        color: #ffffff;
-        font-size: 14px;
-        font-weight: 700;
-        line-height: 21px;
-        text-decoration: none;
-        transition: background-color 0.15s, color 0.15s;
-    }
-
-    .read-more:hover {
-      background: var(--accent);
-      color: #ffffff;
-    }
-
-    .read-more:focus-visible { outline-color: #ffffff; }
-
-    .more-builds { padding-top: 24px; }
-
-    .about {
-      min-height: 50vh;
-      background: #f5f5f5;
-    }
-
-    .about-grid {
-      display: grid;
-      grid-template-columns: minmax(180px, 20%) 1fr;
-      gap: 24px;
+    .game-tag {
+      display: inline-flex;
       align-items: center;
-      text-align: left;
+      gap: 0.35rem;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: #4a4a4a;
+      background: #f2f2f2;
+      border-radius: 999px;
     }
 
-    .portrait {
-      width: min(258px, 100%);
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 9999px;
-      justify-self: center;
-      box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px 0px;
-    }
+    .game-tag svg { height: 0.9em; width: auto; }
 
-    .about-copy p {
-      margin: 0;
-      color: #363636;
+    .game-callout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      background: var(--color-5);
+      border-left: 4px solid var(--callout-edge);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-top: 1.5rem;
+      color: var(--callout-text);
       font-size: 16px;
-      font-weight: 400;
       line-height: 24px;
     }
 
-    .awards {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 15px;
-      align-items: center;
-      margin: 8px 0 0;
-      padding: 0;
-      list-style: none;
+    .game-callout svg {
+      flex: 0 0 auto;
+      margin-top: 3px;
+      color: var(--callout-edge);
     }
 
-    .awards li {
+    .game-media {
+      margin-top: 2rem;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 7px;
-      color: #363636;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 18px;
+      gap: 1.5rem;
     }
 
-    .awards li.quiet {
-      color: #4a4a4a;
+    .video-gallery { width: 100%; }
+
+    .videos-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      padding-bottom: 56.25%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--color-4);
+    }
+
+    .video-wrapper svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .post-content {
+      margin-top: 40px;
+      font-size: 17px;
       font-weight: 400;
+      line-height: 1.75;
+      word-break: break-word;
+      color: var(--text);
     }
 
-    .awards svg { width: 15px; height: 15px; flex: 0 0 auto; }
-
-    .contact { background: #ffffff; }
-
-    .contact .hero-body { padding: 24px; }
-
-    .contact-actions .button {
-      flex: 1 1 240px;
-      max-width: 360px;
+    .post-content h2,
+    .post-content h3 {
+      color: #363636;
+      line-height: 1.3;
+      margin-top: 2.25em;
+      margin-bottom: 0.75em;
     }
 
-    .contact h2 {
-      margin: 0;
-      color: #0a0a0a;
-      font-size: 20px;
+    .post-content > h2:first-child { margin-top: 0; }
+
+    .work-title {
+      font-size: 33.5px;
       font-weight: 600;
-      line-height: 30px;
-      text-transform: uppercase;
+      scroll-margin-top: 4.25rem;
     }
 
-    .contact .rule { background: #0a0a0a; }
-
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 16px 0 0;
-      padding: 0;
-      list-style: none;
+    .post-content h3 {
+      font-size: 21px;
+      font-weight: 600;
+      scroll-margin-top: 4.25rem;
     }
 
-    .socials a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      color: #0a0a0a;
-      text-decoration: none;
-      transition: transform 0.15s ease-in-out, color 0.15s;
+    .post-content p,
+    .post-content ul {
+      margin-bottom: 1.4em;
     }
 
-    .socials a:hover {
-      color: var(--accent);
-      transform: scale(1.1);
+    .post-content ul {
+      padding-left: 1.25rem;
     }
 
-    .socials svg { width: 24px; height: 24px; }
+    .post-content li { margin-top: 8px; }
+
+    .post-content li:first-child { margin-top: 0; }
+
+    .post-content strong { font-weight: 700; color: var(--ink); }
+
+    .post-content a {
+      color: var(--link);
+      text-decoration: underline;
+      text-decoration-color: rgba(50, 115, 220, 0.4);
+      transition: color 0.15s;
+    }
+
+    .post-content a:hover { text-decoration-color: var(--link); }
 
     #footer {
       background: #ffffff;
@@ -807,7 +732,7 @@
         <span aria-hidden="true"></span>
       </button>
       <div class="nav-menu" id="nav-menu">
-        <a data-nav href="#top" aria-current="page">Home</a>
+        <a data-nav href="#top">Home</a>
         <a data-nav href="#highlights">Highlights</a>
         <a data-nav href="#others">Games</a>
         <a data-nav href="#about">About</a>
@@ -817,263 +742,236 @@
   </nav>
 
   <main id="main">
-    <section class="hero intro" id="top" aria-labelledby="intro-title">
+    <section class="hero intro" id="top-game" aria-labelledby="intro-title">
       <video autoplay loop muted plays-inline class="hero-still">
         <source src="assets/blud_video.mp4" type="video/mp4">
       </video>
       <div class="hero-body">
         <div class="container">
           <h1 id="intro-title">Demon Duel</h1>
-          <p class="lede"></p>
-          <hr class="rule">
+          <br>
+          <p class="lede">An Online Multiplayer PvP fighting game</p>
+          <br>
+          <br>
           <div class="hero-actions">
-            <a class="button button-light" href="#highlights">Games & Projects</a>
-            <a class="button button-light" href="#notes">Resume</a>
+            <a class="button button-light" href="#highlights">Play</a>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="hero highlights" id="highlights" aria-labelledby="highlights-title">
-      <h2 id="highlights-title" class="sr-only">Games & Projects</h2>
-      <div class="hero-body">
-        <div class="container">
-          <div class="card-row" id="builds">
-            <div class="card-col">
-              <article class="card-disabled" id="inprogress">
-                <div class="card-content">
-                  <h2 class="title">In-progress Unity Multiplayer Game</h2>
-                  <ul class="blurb">
-                    <li>Multiplayer
-                    <li>Netcode
-                    <li>C#
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Unity 6</span></p>
-                  <p class="dates">Nov 2026 – Present</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/unity_netcode_white.jpg" alt="Unity - Netcode">
-                </div>
-              </article>
-            </div>
-            <div class="card-col">
-              <article class="card" id="demon">
-                <div class="card-content">
-                  <h2 class="title">Demon Duel <br> Online</h2>
-                  <ul class="blurb">
-                    <li>Multiplayer
-                    <li>Listen Server Model
-                    <li>Blueprint coded
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Unreal Engine 5.8</span></p>
-                  <p class="dates">Oct 2026 – Nov 2026</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/demon.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-saltline">Read more<span class="sr-only"> about Demon Duel</span></a>
-                </div>
-              </article>
-            </div>
-            <div class="card-col">
-              <article class="card" id="blud">
-                <div class="card-content">
-                  <h2 class="title">Blud <br> Forgot</h2>
-                  <ul class="blurb">
-                    <li>Made in 4 days for A lil Summer Game Jam
-                    <li>C#
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Unity 6</span></p>
-                  <p class="dates">Aug 2026</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/blud.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-kiln">Read more<span class="sr-only"> about Blud Forgot</span></a>
-                </div>
-              </article>
-            </div>
-          </div>
-          <div class="more-builds">
-            <a class="button button-dark" href="#others">All other games</a>
-          </div>
-          <div class="card-row" id="others">
-            <div class="card-col-other">
-              <article class="card" id="coast">
-                <div class="card-content">
-                  <h2 class="title">Coastline Chaos</h2>
-                  <ul class="blurb">
-                    <li>Endless Runner
-                    <li>Blueprint coded
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Unreal Engine 5.7</span></p>
-                  <p class="dates">Jun 2026 – Jul 2026</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/coast.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-saltline">Play<span class="sr-only"> about Coastline Chaos</span></a>
-                </div>
-              </article>
-            </div>
-            <div class="card-col-other">
-              <article class="card" id="ceedee">
-                <div class="card-content">
-                  <h2 class="title">CeeDee Survive</h2>
-                  <ul class="blurb">
-                    <li>Entire game and assets made in 48 hours for Ludum Dare 60 compo
-                    <li>Theme: Old Tech
-                    <li>gd script
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Godot 4.6</span></p>
-                  <p class="dates">Oct 2026</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/ceedee.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-kiln">Play<span class="sr-only"> about CeeDee Survive</span></a>
-                </div>
-              </article>
-            </div>
-            <div class="card-col-other">
-              <article class="card" id="color">
-                <div class="card-content">
-                  <h2 class="title">Her <br> Colors</h2>
-                  <ul class="blurb">
-                    <li>Made in 1 week for Brackeys Game Jam 2026.2
-                    <li>Theme: Trust No One
-                    <li>C#
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Unity 6</span></p>
-                  <p class="dates">Aug 2026</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/colors.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-kiln">Play<span class="sr-only"> about Her Colors</span></a>
-                </div>
-              </article>
-            </div>
-            <div class="card-col-other">
-              <article class="card" id="one">
-                <div class="card-content">
-                  <h2 class="title">One Last Knight</h2>
-                  <ul class="blurb">
-                    <li>Platformer
-                    <li>gd script
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span>Godot 4.6</span></p>
-                  <p class="dates">April 2026</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/One.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-kiln">Play<span class="sr-only"> play one last knight </span></a>
-                </div>
-              </article>
-            </div>
-            <div class="card-col-other">
-              <article class="card" id="time">
-                <div class="card-content">
-                  <h2 class="title">Time Loop Builder</h2>
-                  <ul class="blurb">
-                    <li>Made in 10 days for RUN AI September 2026 Game Jam
-                    <li>Theme: Back to Work
-                    <li>Made entirely in RUN AI studio using gpt-5.6-sol
-                  </ul>
-                  <hr class="rule">
-                  <p class="studio">Made with <span> AI (gpt-5.6-sol)</span></p>
-                  <p class="dates">Sept 2026</p>
-                </div>
-                <div class="card-image">
-                  <img src="assets/time.jpg" alt="If you're reading this, please refresh the page so you can see the image">
-                  <a class="read-more" href="#note-kiln">Play<span class="sr-only"> about Time Loop Builder</span></a>
-                </div>
-              </article>
-            </div>
-          </div>
+    <div class="game-page-container">
+      <section class="game-about-card" id="about-game" aria-labelledby="about-title">
+        <h2 class="game-about-title" id="about-title">About Demon Duel</h2>
+        <p class="game-about-description">Four crews share one lantern tram and a timetable that does not wait. The cliff line runs above a <strong>black harbour</strong>, and any car that loses the light is pulled from the board. Hold the relay, spend your <strong>ballast</strong>, and reach the outer pier before the tide <strong>snuffs the lamps</strong>.</p>
+        <div class="game-about-tags">
+          <span class="game-tag">
+            <svg viewBox="0 0 11 10" aria-hidden="true">
+              <rect x="0.5" y="4" width="10" height="2" fill="#4a4a4a"/>
+              <rect x="4.5" y="0.5" width="2" height="9" fill="#4a4a4a"/>
+            </svg>
+            Unreal Engine 5.8
+          </span>
+          <span class="game-tag">
+            <svg viewBox="0 0 10 10" aria-hidden="true">
+              <circle cx="5" cy="5" r="3.2" fill="none" stroke="#4a4a4a" stroke-width="1.2"/>
+              <circle cx="5" cy="5" r="1" fill="#4a4a4a"/>
+            </svg>
+            Steam Online Subsystem
+          </span>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="hero about" id="about" aria-labelledby="about-title">
-      <h2 id="about-title" class="sr-only">About</h2>
-      <div class="hero-body">
-        <div class="container">
-          <div class="about-grid">
-            <img class="portrait" src="assets/portrait.jpg" alt="Painted portrait of Sable Quinn, with a copper bob and a charcoal turtleneck">
-            <div class="about-copy">
-              <p>Hi, I'm Sable. I program the seconds a player actually feels: the takeoff, the slide, the moment a hit connects. Most of my weeks go into prototypes small enough to finish, then into the notes that explain why a number changed. I like odd controllers, short jams, and sitting with someone else's build until the friction has a name. Evenings, I host critiques for students who want to open the engine and change one thing themselves.</p>
-              <hr class="rule">
-              <ul class="awards">
-                <li>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#7a4e00"><path d="M7 3h10v2a5 5 0 0 1-3.2 4.7A5 5 0 0 1 17 14.5V17H7v-2.5a5 5 0 0 1 3.2-4.8A5 5 0 0 1 7 5V3zm2 2v.2A3 3 0 0 0 12 8a3 3 0 0 0 3-2.8V5H9zm1.2 9.2A3 3 0 0 0 9 16.6V15h6v1.6a3 3 0 0 0-1.2-2.4 6.9 6.9 0 0 1-3.6 0zM8 19h8v2H8v-2z"/></svg>
-                  Handling study, Northline playtest 2025
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#7a4e00"><path d="M7 3h10v2a5 5 0 0 1-3.2 4.7A5 5 0 0 1 17 14.5V17H7v-2.5a5 5 0 0 1 3.2-4.8A5 5 0 0 1 7 5V3zm2 2v.2A3 3 0 0 0 12 8a3 3 0 0 0 3-2.8V5H9zm1.2 9.2A3 3 0 0 0 9 16.6V15h6v1.6a3 3 0 0 0-1.2-2.4 6.9 6.9 0 0 1-3.6 0zM8 19h8v2H8v-2z"/></svg>
-                  Night route, Canal Jam selection
-                </li>
-                <li>
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#7a4e00"><path d="M7 3h10v2a5 5 0 0 1-3.2 4.7A5 5 0 0 1 17 14.5V17H7v-2.5a5 5 0 0 1 3.2-4.8A5 5 0 0 1 7 5V3zm2 2v.2A3 3 0 0 0 12 8a3 3 0 0 0 3-2.8V5H9zm1.2 9.2A3 3 0 0 0 9 16.6V15h6v1.6a3 3 0 0 0-1.2-2.4 6.9 6.9 0 0 1-3.6 0zM8 19h8v2H8v-2z"/></svg>
-                  Mentor hours, Red Clay student lab
-                </li>
-                <li class="quiet">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#4a4a4a"><circle cx="12" cy="9" r="5"/><path d="M12 14l2.2 6H9.8L12 14z"/></svg>
-                  Workshop lead, Kiln weekend
-                </li>
-                <li class="quiet">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#4a4a4a"><circle cx="12" cy="9" r="5"/><path d="M12 14l2.2 6H9.8L12 14z"/></svg>
-                  Prototype prize, Lowwater assembly
-                </li>
-                <li class="quiet">
-                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="#4a4a4a"><circle cx="12" cy="9" r="5"/><path d="M12 14l2.2 6H9.8L12 14z"/></svg>
-                  Guest critic, Harbor studio night
-                </li>
-              </ul>
-            </div>
+      <aside class="game-callout">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="9" cy="9" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M5 9.2 L7.6 11.6 L13 6.4" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <p>I joined while the railway was still a greybox and stayed through the first public season. The notes below are the part I can talk about: the timetable brain, the lantern relay between cars, and the tools the art team used to lay rail without breaking the schedule.</p>
+      </aside>
+
+      <div class="game-media" id="highlights-game">
+        <div class="video-gallery">
+          <div class="videos-container">
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">First car crossing the glass viaduct at dusk.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#10202b"/>
+                <path d="M0 230 H640 V360 H0 Z" fill="#0c2a33"/>
+                <path d="M40 210 H600" stroke="#d7d2c8" stroke-width="6"/>
+                <rect x="250" y="168" width="120" height="42" rx="4" fill="#e8e0d4"/>
+                <circle cx="188" cy="150" r="8" fill="#e8a23a"/>
+                <path d="M0 250 C160 220 300 280 640 240 V360 H0 Z" fill="#163843"/>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">Lanterns passed between the second and third cars.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#14110e"/>
+                <rect x="70" y="150" width="150" height="70" fill="#2a241e"/>
+                <rect x="250" y="140" width="160" height="80" fill="#3a3128"/>
+                <rect x="440" y="156" width="140" height="64" fill="#2a241e"/>
+                <circle cx="230" cy="176" r="10" fill="#e8a23a"/>
+                <circle cx="420" cy="176" r="10" fill="#f4e2b0"/>
+                <path d="M240 176 H410" stroke="#e8a23a" stroke-width="2" stroke-dasharray="6 6"/>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">Harbour signals dimming under a low tide.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#0d1c24"/>
+                <path d="M0 200 H640 V360 H0 Z" fill="#12343a"/>
+                <g stroke="#9fd6c8" stroke-width="3" fill="none">
+                  <path d="M80 250 V120"/>
+                  <path d="M200 270 V90"/>
+                  <path d="M360 260 V110"/>
+                  <path d="M520 255 V130"/>
+                </g>
+                <g fill="#b91c1c">
+                  <circle cx="80" cy="120" r="6"/>
+                  <circle cx="360" cy="110" r="6"/>
+                </g>
+                <g fill="#e8a23a">
+                  <circle cx="200" cy="90" r="6"/>
+                  <circle cx="520" cy="130" r="6"/>
+                </g>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">A siding cut into the chalk cliff.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#1c2430"/>
+                <path d="M0 80 L220 40 L360 160 L640 60 V360 H0 Z" fill="#d7d2c8"/>
+                <path d="M40 230 C180 200 300 250 460 210 H620" fill="none" stroke="#363636" stroke-width="8"/>
+                <rect x="300" y="188" width="70" height="28" fill="#10202b"/>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">Night yard where crews swap ballast.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#10161c"/>
+                <g fill="#2c3540">
+                  <rect x="40" y="80" width="160" height="200"/>
+                  <rect x="240" y="120" width="140" height="160"/>
+                  <rect x="420" y="60" width="180" height="220"/>
+                </g>
+                <g fill="#e8a23a">
+                  <rect x="70" y="200" width="36" height="18"/>
+                  <rect x="280" y="210" width="36" height="18"/>
+                  <rect x="470" y="190" width="36" height="18"/>
+                </g>
+              </svg>
+            </figure>
+            <figure class="video-wrapper">
+              <figcaption class="sr-only">The outer pier at the last lamp.</figcaption>
+              <svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect width="640" height="360" fill="#0b1218"/>
+                <path d="M0 210 H640 V360 H0 Z" fill="#102830"/>
+                <path d="M300 210 V70" stroke="#d7d2c8" stroke-width="6"/>
+                <circle cx="300" cy="64" r="14" fill="#f4e2b0"/>
+                <path d="M80 230 H560" stroke="#8d887e" stroke-width="10"/>
+                <circle cx="520" cy="200" r="5" fill="#b91c1c"/>
+              </svg>
+            </figure>
           </div>
         </div>
       </div>
-    </section>
+
+      <article class="post-content" id="work">
+        <h2 class="work-title" id="my-work">The work I owned</h2>
+        <p>These are the pieces I carried on Vesper Line, from the first greybox season through the public build. The railway is short. The timetable is not.</p>
+
+        <h3 id="route">Route logic and rival crews</h3>
+        <ul>
+          <li>Led the <strong>timetable solver</strong> that keeps four cars on one track without a silent stall.</li>
+          <li>Fixed a class of <strong>phantom blocks</strong> where a car still occupied a span it had already left.</li>
+          <li>Moved three cliff spans onto the new rail format and ran night playtests on each.</li>
+          <li>Wrote the first <strong>rival crew</strong> brain: it watches lamps, not the player camera.</li>
+          <li>Added a rule for taking the chalk siding only when the car ahead is already committed.</li>
+          <li>Tightened the path mesh so crews stop clipping the sea wall.</li>
+          <li>Wrote the bar we used for a <strong>fair rival</strong>: it may contest a lamp, and it may not camp a dead signal.</li>
+          <li>Taught crews to avoid slow chalk and to prefer the drier racing line after rain.</li>
+        </ul>
+
+        <h3 id="measures">Measures and spend</h3>
+        <ul>
+          <li>Batched timetable heartbeats so the night server stopped paying for one request per lamp.</li>
+          <li>Defined the race events we actually read: depart, span cleared, lamp lost, finish, ballast spent.</li>
+          <li>Split storage into <strong>ledger</strong> and <strong>pulse</strong> so a designer can query one without waking the other.</li>
+          <li>Cut a redundant tide sample that had been shipped on every car, every second.</li>
+        </ul>
+
+        <h3 id="relay">Player-facing tools</h3>
+        <ul>
+          <li>Shipped the <strong>lantern relay</strong>, a small exchange between two cars with its own input buffer and a late-join catch-up.</li>
+          <li>Added three driver presets and threaded them through the yard UI.</li>
+          <li>Rebuilt the boot card so the pier clock is visible before the first lamp.</li>
+          <li>Put a readable countdown on the end-of-night board.</li>
+        </ul>
+
+        <h3>Build lane</h3>
+        <ul>
+          <li>Cleared <strong>false green</strong> builds in Keel.
+            <ul>
+              <li>A package could report success after a lamp bank failed to cook.</li>
+              <li>The lane now empties the cook folder before a server build starts.</li>
+            </ul>
+          </li>
+          <li>Brought client and server warnings to <strong>none</strong> and moved the studio onto a current Lumen drop.</li>
+          <li>Kept that zero through the public season, including the chalk DLC span.</li>
+        </ul>
+
+        <h3>Source hygiene</h3>
+        <ul>
+          <li>Added a hook that refuses <strong>cooked lamp banks</strong> and local camera dumps in commits.</li>
+        </ul>
+
+        <h3>Probe tools</h3>
+        <ul>
+          <li>Reworked the debug overlay so span ids, lamp owners, and the tide clock sit on one card.</li>
+          <li>Added switches to skip the yard briefing and to <strong>freeze the tide</strong> for a test.</li>
+        </ul>
+
+        <h3>Environment aids</h3>
+        <ul>
+          <li>Gave the rail camera a single handle so an artist can ride a span without learning the debug camera.</li>
+          <li>Sat with the spline tool while the cliff was authored, and wrote the short note that tool now opens with.</li>
+        </ul>
+
+        <h3>Shared support</h3>
+        <ul>
+          <li>Spent a long week with animation on the coupler between cars two and three.</li>
+          <li>Read every plugin on the project, flagged two that had to go, and wrote the reason for each.</li>
+        </ul>
+
+        <h3>Reviews and write-ups</h3>
+        <ul>
+          <li>Presented the timetable twice: once to the leads, once to the whole pier.</li>
+          <li>Sent the span-migration note that producers started forwarding on their own.</li>
+          <li>Documented car mass, the debug switches, rival rules, the ledger, night flow, and the rail tool.</li>
+          <li>Reviewed a retired scatter tool and showed why the cliff should not go back to it.</li>
+        </ul>
+
+        <h3 id="floor-days">Floor days</h3>
+        <ul>
+          <li>I staffed three open evenings for North Pier Works, mostly with students who had never seen a cooked build.</li>
+          <li>Three of those nights became studio notes. The ones I still send people are below.
+            <ul>
+              <li><a href="#notes">What the yard clock is for</a></li>
+              <li><a href="#route">A rival that contests lamps, not cameras</a></li>
+              <li><a href="#measures">The ledger we stopped fearing</a></li>
+            </ul>
+          </li>
+        </ul>
+      </article>
+    </div>
 
     <section class="hero contact" id="contact" aria-labelledby="contact-title">
       <div class="hero-body">
         <div class="container">
-          <div class="contact-actions">
-            <a class="button button-dark" href="mailto:studio@example.com">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11zm1.7.5 7.3 5.1L19.3 7H4.7zM19.5 8.4l-6.8 4.7a1 1 0 0 1-1.1 0L4.5 8.4V17.5h15V8.4z"/></svg>
-              Send a note
-            </a>
-            <a class="button button-dark" href="#about">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6zm8-1a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5zM4 19v-1.2C4 15.1 6.2 13 9 13h0c2.8 0 5 2.1 5 4.8V19H4zm10 .1V19h6v-1c0-2.2-1.8-3.8-4.1-4-1.3 1.5-2 3.2-1.9 5.1z"/></svg>
-              Studio page
-            </a>
-            <a class="button button-dark" href="#highlights">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 7h8v2h3v8a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V9h3V7zm0 4H7v6a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1v-6h-1v2H8v-2zm2-2v2h4V9h-4z"/></svg>
-              Jam shelf
-            </a>
+           <div class="hero-actions">
+            <a class="button button-dark" href="#highlights">Play Game</a>
           </div>
-          <hr class="rule">
-          <h2 id="contact-title">Other rooms I keep open</h2>
-          <ul class="socials">
-            <li>
-              <a href="#notes" aria-label="Notebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h9.5A2.5 2.5 0 0 1 18 5.5V21l-6-3-6 3V5.5A2.5 2.5 0 0 1 8.5 3H6zm2 2v12.2l4-2 4 2V5.5A.5.5 0 0 0 15.5 5H8z"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#builds" aria-label="Builds">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4h8a2 2 0 0 1 2 2v2h2v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8h2V6a2 2 0 0 1 2-2zm0 2v2h8V6H8zm-2 4v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6H6zm3 2h2v2H9v-2zm4 0h2v2h-2v-2z"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#top" aria-label="Home room">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 4.2 3.5 11H6v8h4.5v-5h3v5H18v-8h2.5L12 4.2z"/></svg>
-              </a>
-            </li>
-          </ul>
         </div>
       </div>
     </section>
@@ -1148,47 +1046,6 @@
       }
     });
   }
-
-  var links = Array.from(
-    document.querySelectorAll("#nav-menu a[data-nav]")
-  );
-
-  var sections = links.map(function (link) {
-    return document.querySelector(link.getAttribute("href"));
-  });
-
-  function updateActiveLink() {
-    var activeIndex = 0;
-    var offset = 120;
-
-    sections.forEach(function (section, index) {
-      if (!section) return;
-
-      var top = section.getBoundingClientRect().top;
-
-      if (top <= offset) {
-        activeIndex = index;
-      }
-    });
-
-    links.forEach(function (link, index) {
-      if (index === activeIndex) {
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.removeAttribute("aria-current");
-      }
-    });
-  }
-
-  window.addEventListener("scroll", updateActiveLink, {
-    passive: true
-  });
-
-  window.addEventListener("resize", updateActiveLink);
-
-  window.addEventListener("load", updateActiveLink);
-
-  updateActiveLink();
 
 })();
 </script>
