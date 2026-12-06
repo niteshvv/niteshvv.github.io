@@ -269,6 +269,7 @@
       font-weight: 400;
       line-height: 1.5;
       text-decoration: none;
+      text-transform: none;
       cursor: pointer;
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.15s, color 0.15s, background-color 0.15s;
     }
@@ -941,7 +942,7 @@
         <span aria-hidden="true"></span>
       </button>
       <div class="nav-menu" id="nav-menu">
-        <a data-nav href="#top" aria-current="page">Home</a>
+        <a data-nav href="#top">Home</a>
         <a data-nav href="#highlights">Highlights</a>
         <a data-nav href="#others">Games</a>
         <a data-nav href="#about">About</a>
@@ -1024,47 +1025,32 @@
 
   <script>
     (function () {
-      var burger = document.querySelector(".burger");
-      var menu = document.getElementById("nav-menu");
-      var more = document.querySelector(".more-button");
-      var panel = document.getElementById("more-menu");
-      var back = document.querySelector(".back");
+    var burger = document.querySelector(".burger");
+    var menu = document.getElementById("nav-menu");
+    var back = document.querySelector(".to-top");
 
-      burger.addEventListener("click", function () {
-        var open = burger.getAttribute("aria-expanded") === "true";
-        burger.setAttribute("aria-expanded", String(!open));
-        burger.classList.toggle("is-active", !open);
-        menu.classList.toggle("is-open", !open);
-      });
+    if (burger && menu) {
+        burger.addEventListener("click", function () {
+            var open = burger.getAttribute("aria-expanded") === "true";
 
-      more.addEventListener("click", function () {
-        var open = more.getAttribute("aria-expanded") === "true";
-        more.setAttribute("aria-expanded", String(!open));
-        panel.hidden = open;
-      });
+            burger.setAttribute("aria-expanded", String(!open));
+            burger.classList.toggle("is-active", !open);
+            menu.classList.toggle("is-open", !open);
+        });
+    }
 
-      document.addEventListener("click", function (event) {
-        if (event.target.closest(".more")) return;
-        more.setAttribute("aria-expanded", "false");
-        panel.hidden = true;
-      });
-
-      document.addEventListener("keydown", function (event) {
-        if (event.key !== "Escape") return;
-        more.setAttribute("aria-expanded", "false");
-        panel.hidden = true;
-        if (burger.getAttribute("aria-expanded") === "true") {
-          burger.setAttribute("aria-expanded", "false");
-          burger.classList.remove("is-active");
-          menu.classList.remove("is-open");
-          burger.focus();
-        }
-      });
-
-      back.addEventListener("click", function () {
-        window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      });
-    })();
+    if (back) {
+        back.addEventListener("click", function () {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: window.matchMedia(
+                    "(prefers-reduced-motion: reduce)"
+                ).matches ? "auto" : "smooth"
+            });
+        });
+    }
+})();
   </script>
 </body>
 </html>
