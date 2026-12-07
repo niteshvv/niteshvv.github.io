@@ -540,32 +540,28 @@
 
     .contact .rule { background: #0a0a0a; }
 
-    .socials {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin: 16px 0 0;
-      padding: 0;
-      list-style: none;
+    .engine-logos {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 80px;
+        margin: 0 0;
     }
 
-    .socials a {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 48px;
-      height: 48px;
-      color: #0a0a0a;
-      text-decoration: none;
-      transition: transform 0.15s ease-in-out, color 0.15s;
+    .engine-logos img {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
     }
 
-    .socials a:hover {
-      color: var(--accent);
-      transform: scale(1.1);
+    .engine-logos a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 48px;
+        height: 48px;
+        transition: transform 0.2s ease;
     }
-
-    .socials svg { width: 24px; height: 24px; }
 
     #footer {
       background: #ffffff;
@@ -1063,24 +1059,11 @@
     <section class="hero contact" id="contact" aria-labelledby="contact-title">
       <div class="hero-body">
         <div class="container">
-          <h2 id="contact-title">Other rooms I keep open</h2>
-          <ul class="socials">
-            <li>
-              <a href="#notes" aria-label="Notebook">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M6 3h9.5A2.5 2.5 0 0 1 18 5.5V21l-6-3-6 3V5.5A2.5 2.5 0 0 1 8.5 3H6zm2 2v12.2l4-2 4 2V5.5A.5.5 0 0 0 15.5 5H8z"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#builds" aria-label="Builds">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 4h8a2 2 0 0 1 2 2v2h2v8a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8h2V6a2 2 0 0 1 2-2zm0 2v2h8V6H8zm-2 4v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6H6zm3 2h2v2H9v-2zm4 0h2v2h-2v-2z"/></svg>
-              </a>
-            </li>
-            <li>
-              <a href="#top" aria-label="Home room">
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 4.2 3.5 11H6v8h4.5v-5h3v5H18v-8h2.5L12 4.2z"/></svg>
-              </a>
-            </li>
-          </ul>
+          <div class="engine-logos" aria-label="Game engines">
+            <div><img src="https://cdn.simpleicons.org/unity/000000" alt="Unity"></div>
+            <div><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/unreal-engine.svg" alt="Unreal Engine"></div>
+            <div><img src="https://cdn.simpleicons.org/godotengine/000000" alt="Godot"></div>
+          </div>
           <hr class="rule">
           <div class="contact-actions">
             <a class="button button-dark" href="mailto:studio@example.com">
