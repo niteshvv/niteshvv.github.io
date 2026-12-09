@@ -342,7 +342,7 @@
       padding: 1.75rem 2rem;
       text-align: center;
       background: #ffffff;
-      border: 1px solid var(--border);
+      border: 1px solid #e0e0e0;
       border-radius: 12px;
     }
 
@@ -375,7 +375,7 @@
     .game-tag {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 6px;
       padding: 0.2rem 0.6rem;
       font-size: 0.72rem;
       font-weight: 500;
@@ -383,6 +383,13 @@
       color: #4a4a4a;
       background: #f2f2f2;
       border-radius: 999px;
+    }
+
+    .game-tag img {
+        width: 20px;
+        height: 20px;
+        object-fit: contain;
+        flex-shrink: 0;
     }
 
     .game-tag svg { height: 0.9em; width: auto; }
@@ -814,21 +821,19 @@
     <div class="game-page-container">
       <section class="game-about-card" id="about-game" aria-labelledby="about-title">
         <h2 class="game-about-title" id="about-title">About Demon Duel</h2>
-        <p class="game-about-description">Four crews share one lantern tram and a timetable that does not wait. The cliff line runs above a <strong>black harbour</strong>, and any car that loses the light is pulled from the board. Hold the relay, spend your <strong>ballast</strong>, and reach the outer pier before the tide <strong>snuffs the lamps</strong>.</p>
+        <p class="game-about-description">Demon Duel is a <strong>two-player</strong> online fighting game featuring real-time melee combat. Players choose from three demons, each with their own unique <strong>special move</strong>, and battle across a best-of-three rounds format to determine the ultimate winner.</p>
         <div class="game-about-tags">
           <span class="game-tag">
-            <svg viewBox="0 0 11 10" aria-hidden="true">
-              <rect x="0.5" y="4" width="10" height="2" fill="#4a4a4a"/>
-              <rect x="4.5" y="0.5" width="2" height="9" fill="#4a4a4a"/>
-            </svg>
+            <img src="https://cdn.simpleicons.org/unrealengine/4a4a4a" alt="Unreal Engine" aria-hidden="true"/>
             Unreal Engine
           </span>
           <span class="game-tag">
-            <svg viewBox="0 0 10 10" aria-hidden="true">
-              <circle cx="5" cy="5" r="3.2" fill="none" stroke="#4a4a4a" stroke-width="1.2"/>
-              <circle cx="5" cy="5" r="1" fill="#4a4a4a"/>
-            </svg>
+            <img src="https://cdn.simpleicons.org/steam/4a4a4a" alt="Steam" aria-hidden="true"/>
             Steam Online Subsystem
+          </span>
+          <span class="game-tag">
+            <img src="assets/diversion.svg" alt="Diversion" aria-hidden="true"/>
+            Diversion Version Control
           </span>
         </div>
       </section>
