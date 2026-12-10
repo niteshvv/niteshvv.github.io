@@ -839,73 +839,52 @@
       <article class="post-content" id="work">
         <p>Independently developed a complete, polished 3D game in just 4 days for a game jam, based on the theme "Drifting". Handled the entire development lifecycle, including gameplay design, programming, mechanics implementation, polishing, and cross-platform deployment. The game is fully playable and published on itch.io and Unity Play.</p>
 
-        <h3 id="route">Multiplayer Networking & Replication</h3>
+        <h3 id="route">Gameplay & Core Mechanics</h3>
         <ul>
-          <li>Designed and implemented the game's multiplayer architecture using Unreal Engine's listen-server model.</li>
-          <li>Implemented real-time multiplayer functionality using Unreal Engine's networking framework.</li>
-          <li>Worked extensively with <strong>RPCs (Server, Client, and Multicast), variable replication, and RepNotify</strong> to synchronize gameplay and player interactions across clients.</li>
-          <li>Implemented server-authoritative gameplay logic to maintain consistency between the host and connected players.</li>
-          <li>Debugged and resolved various replication issues, ensuring synchronized gameplay across networked clients.</li>
-          <li>Worked with different replication methods to understand and manage how gameplay data is communicated between the server and clients.</li>
+          <li>Designed and developed a click-to-guide control system, allowing players to direct the character's movement using simple mouse or touch input.</li>
+          <li>Created a time-based survival mechanic where the player controls a drifting ghost/soul that must collect memory shards before its time runs out.</li>
+          <li>Implemented a timer mechanism that gradually fades the soul and decreases volume of background music, creating urgency and challenging players to collect memories before fading away.</li>
+          <li>Added a timer reset mechanic triggered by collecting memory shards, rewarding successful navigation and encouraging continuous movement.</li>
+          <li>Designed two types of memory collectibles: positive and negative memories, each contributing to the game's branching narrative.</li>
         </ul>
 
-        <h3 id="measures">Steam Online Integration & Session Management</h3>
+        <h3 id="measures">Gameplay Systems & Progression</h3>
         <ul>
-          <li>Integrated <strong>Steam Online Subsystem</strong> to enable online multiplayer connectivity.</li>
-          <li>Implemented player hosting and joining functionality using a listen-server session architecture.</li>
-          <li>Integrated the Advanced Sessions Plugin to simplify and extend Steam session management.</li>
-          <li>Worked on the connection between Steam sessions and Unreal Engine's multiplayer gameplay flow.</li>
+          <li>Implemented spawning logic for memory shards, keeping collectible placement dynamic across gameplay sessions.</li>
+          <li>Developed progressive difficulty scaling by incrementally increasing fire hazard spawns after each memory collection.</li>
+          <li>Balanced the relationship between time pressure, collectible placement, and environmental hazards to create an engaging survival loop.</li>
         </ul>
 
-        <h3 id="relay">Game Framework & Multiplayer Data Management</h3>
+        <h3 id="relay">Game Design & Player Experience</h3>
         <ul>
-          <li>Worked extensively with Unreal Engine's core gameplay framework, including <strong>GameMode, GameState, PlayerState, and GameInstance.</strong></li>
-          <li>Used GameMode to manage server-side gameplay rules and match flow.</li>
-          <li>Leveraged PlayerState to manage and preserve individual player information across multiplayer gameplay.</li>
-          <li>Used GameState to manage shared match information, including player scores.</li>
-          <li>Utilized GameInstance for game-wide data management across level transitions.</li>
-          <li>Gained practical experience understanding how Unreal Engine's gameplay framework handles data ownership, replication, and multiplayer state synchronization.</li>
+          <li>Designed a slanted top-down 3D perspective to establish the game's visual presentation and gameplay readability.</li>
+          <li>Kept the control scheme intentionally simple, using a single click/tap interaction to make the game accessible across input devices.</li>
+          <li>Incorporated narrative progression directly into the gameplay through positive and negative memory collection, allowing player decisions to influence the outcome.</li>
         </ul>
 
-        <h3>Level Transitions & Server Travel</h3>
+        <h3>Cross-Platform Development & Deployment</h3>
         <ul>
-          <li>Implemented seamless server travel to transition players between levels while maintaining the multiplayer session.</li>
-          <li>Developed data migration logic to preserve individual player information through PlayerState during level transitions.</li>
-          <li>Ensured match scores and shared gameplay information were carried forward using GameState.</li>
-          <li>Debugged and resolved issues related to multiplayer level transitions and player data persistence.</li>
+          <li>Developed the game using <strong>Unity 6 and C#.</strong></li>
+          <li>Implemented browser-compatible gameplay and adapted the experience for Android devices.</li>
+          <li>Published playable builds on <strong>itch.io and Unity Play.</strong></li>
         </ul>
 
-        <h3>Gameplay Development</h3>
+        <h3>Version Control</h3>
         <ul>
-          <li>Worked with combat mechanics, special moves, attacks, hit detection, damage calculation, health systems, and animations.</li>
-          <li>Integrated combat gameplay with network replication to support multiplayer interactions.</li>
-          <li>Developed and tested gameplay functionality in a networked environment to ensure it worked across both host and connected players.</li>
+          <li>Used <strong>Git</strong> for version control throughout development.</li>
         </ul>
 
-        <h3>Debugging & Problem Solving</h3>
+        <h3>Game Jam & Rapid Development</h3>
         <ul>
-          <li>Investigated and resolved multiple multiplayer-related bugs, particularly those involving replication and network synchronization.</li>
-          <li>Debugged issues arising from differences between server-side and client-side execution.</li>
-          <li>Worked with Unreal Engine's networking concepts to identify incorrect replication behavior and implement appropriate solutions.</li>
-          <li>Tested multiplayer functionality across hosting and joining scenarios to identify and resolve synchronization issues.</li>
-        </ul>
-
-        <h3>Version Control & Development Workflow</h3>
-        <ul>
-          <li>Used <strong>Diversion</strong> for version control throughout development.</li>
-          <li>Managed project changes and maintained version history during independent development.</li>
+          <li>Independently developed a complete and polished game within a strict 4-day game jam deadline.</li>
+          <li>Managed the development process from gameplay concept and core mechanics to implementation, polishing, and platform deployment.</li>
         </ul>
 
         <h2 class="work-title" id="my-work">Technologies & Tools</h2>
         <ul>
-          <li><strong>Game Engine:</strong> Unreal Engine</li>
-          <li><strong>Programming / Scripting:</strong> Unreal Engine Blueprints (Visual Scripting)</li>
-          <li><strong>Online Services:</strong> Steam Online Subsystem</li>
-          <li><strong>Plugins:</strong> Advanced Sessions Plugin</li>
-          <li><strong>Version Control:</strong> Diversion</li>
-          <li><strong>Multiplayer Networking:</strong> RPCs, Replication, RepNotify</li>
-          <li><strong>Networking Architecture:</strong> Listen Server</li>
-          
+          <li><strong>Game Engine:</strong> Unity Engine</li>
+          <li><strong>Programming / Scripting:</strong> C#</li>
+          <li><strong>Version Control:</strong> Git</li>
         </ul>
       </article>
     </div>
