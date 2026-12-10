@@ -19,6 +19,9 @@
       --footer: #363636;
       --link-on-light: #595959;
       --link-on-dark: #a3a3a3;
+      --color-5: #e3f2fd;
+      --callout-edge: #1976d2;
+      --callout-text: #424242;
       --measure: 1344px;
     }
 
@@ -409,9 +412,17 @@
     }
 
     .game-callout svg {
-      flex: 0 0 auto;
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
       margin-top: 3px;
       color: var(--callout-edge);
+    }
+
+    .game-callout p {
+        flex: 1;
+        margin: 0;
+        line-height: 24px;
     }
 
     .game-media {
@@ -748,6 +759,7 @@
     @media (max-width: 700px) {
       .contact-actions { flex-direction: column; align-items: stretch; }
       .contact-actions .button { max-width: none; }
+      .game-callout { flex-direction: column; }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-bio { align-items: flex-start; }
       .footer-notes { justify-self: start; }
@@ -838,10 +850,17 @@
         </div>
       </section>
 
+      <aside class="game-callout">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="9" cy="9" r="8" fill="var(--callout-edge)"/>
+          <path d="M5 9.2 L7.6 11.6 L13 6.4" fill="none" stroke="var(--color-5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p>I independently handled the complete development process, including gameplay implementation, multiplayer networking, session management, replication, level transitions, debugging, and version control. The game is fully playable and published on itch.io.</p>
+      </aside>
+
       <!-- Video here -->
 
       <article class="post-content" id="work">
-        <p>I independently handled the complete development process, including gameplay implementation, multiplayer networking, session management, replication, level transitions, debugging, and version control. The game is fully playable and published on itch.io.</p>
 
         <h3 id="route">Multiplayer Networking & Replication</h3>
         <ul>

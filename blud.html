@@ -17,6 +17,9 @@
       --border: #0a0a0a;
       --muted: #4a4a4a;
       --footer: #363636;
+      --color-5: #e3f2fd;
+      --callout-edge: #1976d2;
+      --callout-text: #424242;
       --link-on-light: #595959;
       --link-on-dark: #a3a3a3;
       --measure: 1344px;
@@ -409,9 +412,17 @@
     }
 
     .game-callout svg {
-      flex: 0 0 auto;
+      flex: 0 0 18px;
+      width: 18px;
+      height: 18px;
       margin-top: 3px;
       color: var(--callout-edge);
+    }
+
+    .game-callout p {
+        flex: 1;
+        margin: 0;
+        line-height: 24px;
     }
 
     .game-media {
@@ -834,10 +845,17 @@
         </div>
       </section>
 
+      <aside class="game-callout">
+        <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <circle cx="9" cy="9" r="8" fill="var(--callout-edge)"/>
+          <path d="M5 9.2 L7.6 11.6 L13 6.4" fill="none" stroke="var(--color-5)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p>Solo-developed a complete, polished 3D game in just 4 days for a game jam, based on the theme "Drifting". Handled the entire development lifecycle, including gameplay design, programming, mechanics implementation, polishing, and cross-platform deployment. The game is fully playable and published on itch.io and Unity Play.</p>
+      </aside>
+
       <!-- Video here -->
 
       <article class="post-content" id="work">
-        <p>Solo-developed a complete, polished 3D game in just 4 days for a game jam, based on the theme "Drifting". Handled the entire development lifecycle, including gameplay design, programming, mechanics implementation, polishing, and cross-platform deployment. The game is fully playable and published on itch.io and Unity Play.</p>
 
         <h3 id="route">Gameplay & Core Mechanics</h3>
         <ul>
