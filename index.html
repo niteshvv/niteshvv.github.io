@@ -287,6 +287,12 @@
       flex-wrap: wrap;
     }
 
+    .hero-actions-resume {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
     .button {
       display: flex;
       justify-content: center;
@@ -545,6 +551,11 @@
     .contact .hero-body { padding: 24px; }
 
     .contact-actions .button {
+      flex: 1 1 240px;
+      max-width: 360px;
+    }
+
+    .hero-actions-resume .button {
       flex: 1 1 240px;
       max-width: 360px;
     }
@@ -835,6 +846,12 @@
           max-width: 360px; 
           flex: none;
       }
+      .hero-actions-resume { flex-direction: column; align-items: center; }
+      .hero-actions-resume .button {
+          width: 100%;
+          max-width: 360px; 
+          flex: none;
+      }
       .footer-grid { grid-template-columns: 1fr; }
       .footer-bio { align-items: flex-start; }
       .footer-notes { justify-self: start; }
@@ -1088,6 +1105,10 @@
             <div><img src="https://cdn.simpleicons.org/unity/000000" alt="Unity"></div>
             <div><img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/unreal-engine.svg" alt="Unreal Engine"></div>
             <div><img src="https://cdn.simpleicons.org/godotengine/000000" alt="Godot"></div>
+          </div>
+          <br>
+          <div class="hero-actions-resume">
+            <a class="button button-dark" href="resume.html">Resume</a>
           </div>
           <hr class="rule">
           <div class="contact-actions">
